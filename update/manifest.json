@@ -1,69 +1,51 @@
 {
  "ok": true,
- "version": "0.9.235",
+ "version": "0.9.236",
  "channel": "stable",
- "date": "2026-12-30 01:30",
- "notes": "0.9.235：设置页全部功能优化（KModUI 面板配置编辑、主题覆盖修复、开机自启、托盘、PAK 目录校验、提权反馈、网络设置）；入门百科重新优化：数据优先 Gitee 镜像 → GitHub 镜像 → 服务器回退，新增语义检索、修订历史、本文目录、快捷键、图片放大；装备图鉴同样镜像优先；服务器在管理员批准后自动同步百科快照到 GitHub 与 Gitee。",
+ "date": "2026-12-30 04:52",
+ "notes": "0.9.236：不再提供便携版下载（仅发布安装版，便携版仅开发测试打包）；设置页说明精简、网络改为「自动/国内/国外」三选；新增界面语言切换与 UI 配色；首页并入游戏与启动；插件商店重做（PAK+Lua 统一、购物车一键部署、图文发布、审核后同步 Gitee/GitHub 镜像）；Lua 管理器同款面板与热键；激活码重做；房间与网络线路下线。",
  "changes": [
-  "设置页全部功能优化：修复「编辑 KModUI_ul.ini」点击无反应（补回缺失 IPC），可读写 DLL 面板配置（自动备份 .bak、Ctrl+S、未保存确认）；设置写入只提交改动字段并做白名单/类型校验与原子写入，修复整包回写覆盖主题；损坏的设置文件自动备份并提示；新增「外观」（主题/性能模式即时生效）、分区跳转与「恢复默认设置」。",
-  "开机自启动修复：便携版注册原始便携 exe 并在写入后回读校验；关闭到托盘前确认托盘创建成功并给出气泡提示；直接退出模式不再常驻托盘；启动游戏时取消 UAC 会正确提示失败；「以管理员重新启动」使用便携 exe 路径。",
-  "PAK 多文件夹：目录名校验（拒绝 ..、Windows 保留名、大小写重名）、移除记录需确认且不删除磁盘文件、切换单一模式不再丢失上次选择；修复 PAK 页按磁盘布局反向覆盖用户设置；显示 Paks 根目录并可一键打开。",
-  "网络设置：保存遇到在途请求最多等待 3 秒再判定忙；连接组件未就绪时显示提示并可「重新应用」；自定义代理格式即时提示；故障信息刷新页面后仍可复制。",
-  "入门百科重新优化：数据按系统语言优先从 Gitee 镜像 → GitHub 镜像读取（sha256+size 校验、防回滚、本地缓存），都不可用才回退服务器；修复文章外链无法打开；新增语义检索、修订历史、本文目录、字号调节、最近阅读、快捷键（[ ]、Alt+←/→、/ 搜索）、复制链接、图片点击放大；断网不再丢失已加载内容。",
-  "装备图鉴的分类与词条同样走 Gitee/GitHub 镜像优先读取；服务器在管理员审核通过（或社区裁定通过）、武器删除、分类变更、百科导入后自动把百科快照同步到 GitHub 与 Gitee 仓库 wiki/ 目录，并提供 /api/wiki/sync-status 与 /api/wiki/sync-now 供管理员查看/手动同步。"
+  "设置页：所有选项说明精简为一行；网络线路改为 自动 / 国内 / 国外；新增界面语言切换（简体中文 / English，标题栏亦提供快捷语言列表，替换原深浅切换按钮）；新增 UI 配色（夜航 / 极昼 / 黄铜军械 / 玄曜 / 自定义主色与辅色，参考 DLL 面板配色，即时生效）。",
+  "弹窗统一限制最大宽度不再横向铺满；DLL 不再区分有/无面板，一律以有面板 DLL 注入；底部更新提示改为纯文字「有可用更新」，点击弹出气泡显示软件与 DLL 版本信息及更新按钮，无更新时不显示。",
+  "首页并入「游戏与启动」全部功能（预检 / 启动并注入 / 修复 / 上报 / 设备绑定 / PAK 与 Lua 列表），保留战术白板入口；/game 重定向到首页；关于页改为常规软件样式（图标 + 版本 + 检查更新 + 可展开说明），不再展示下载仓库与重新下载入口。",
+  "所有数据加载顺序统一为：镜像（国内 Gitee / 国外 GitHub，自动按系统语言）→ 服务器兜底，涵盖更新清单、DLL 清单、百科、商店目录与 Lua 文本；国外线路不再经过国内直连源站。",
+  "插件商店重做：PAK + Lua 统一商店，官方 Lua 自动进入商店；浏览/搜索/分类、右上角「我的」（购物车 + 我发布的插件 + 一键部署）、图文详解（Markdown + 图片 + 封面）发布、管理员审核通过后自动同步 Gitee/GitHub 镜像。",
+  "Lua 插件管理：与游戏内 DLL 面板同款主题与布局；已下载未装载插件灰色斜纹可折叠；支持安装 / 删除 / 重置 / 原始 ini 编辑；局外设置热键（KModConfig\\<键名>.ini [Bindings]，支持组合键、鼠标键、长按/连发与冲突清除）。",
+  "站点管理：下线「房间」与「网络线路」（旧接口返回 410，首页不再统计房间）；激活码改为职位激活码（特级以上可选用途与创建/删除，标准管理可创建低于自己等级的职位码，可设置激活次数/有效期/吊销，用户在个人资料页兑换）；「房主」并入「成员」；用户职位只显示最高职位及最高职位未包含的其他职位；页签按权限显示。"
  ],
- "file": "KANNI-Plan-Portable-0.9.235.exe",
- "sha256": "9d07243a05f41700f86e36832c2574d62df1c692ab4fb62368def7277e94ec9f",
- "size": 111138060,
- "published_at": 1798565403,
- "setup_file": "KANNI-Plan-Setup-0.9.235.exe",
- "setup_sha256": "9e5ac82d0fb191a6910bbc49789e1b1b51c009267d122534dc6eadcca4bd74cd",
- "setup_size": 122092317,
+ "file": "KANNI-Plan-Setup-0.9.236.exe",
+ "sha256": "818d3c52ce57ee7b1d49eca7a52c750b871b6c383ee731c6880c5659184a0218",
+ "size": 122095429,
+ "published_at": 1798577557,
+ "setup_file": "KANNI-Plan-Setup-0.9.236.exe",
+ "setup_sha256": "818d3c52ce57ee7b1d49eca7a52c750b871b6c383ee731c6880c5659184a0218",
+ "setup_size": 122095429,
  "mirrors": {
   "gitee": {
-   "portable": [
-    {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Portable-0.9.235.exe.part1",
-     "size": 60000000,
-     "sha256": "f9c6d15e55a98daef20c10005aba2141a4d6c2653d58a051550aab865ed9ada2"
-    },
-    {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Portable-0.9.235.exe.part2",
-     "size": 51138060,
-     "sha256": "e7163f854810732dae03b73a664029de8e3b325227b583fa221f6212ba09ed89"
-    }
-   ],
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Setup-0.9.235.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe.part1",
      "size": 60000000,
-     "sha256": "11a919599357aca004fba7c99f5118860bf5c72bef2d0539aa8f289d0b96e7ad"
+     "sha256": "7cddfe0c573450643eca4dc77d0e73299b2d091da14661400955c2680f50f477"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Setup-0.9.235.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe.part2",
      "size": 60000000,
-     "sha256": "72de4dc5c9786bcf1822e79e4e9eeb05eac9840443f62ef88e3d320e648c3808"
+     "sha256": "626cc5ac15f276c80c09be263bc9844bd2d4fde00816665952b03b29cc96826a"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Setup-0.9.235.exe.part3",
-     "size": 2092317,
-     "sha256": "c1edd4c86e806781f6326470d26a06fc6aef3fa7a24988309d8a183b134f21b2"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe.part3",
+     "size": 2095429,
+     "sha256": "43cd6cb4ac6c6a8d943a2af927c8c362a2f4c68c4abc881a4d1ba1d83018f3d6"
     }
    ]
   },
   "github": {
-   "portable": [
-    {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Portable-0.9.235.exe",
-     "size": 111138060,
-     "sha256": "9d07243a05f41700f86e36832c2574d62df1c692ab4fb62368def7277e94ec9f"
-    }
-   ],
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.235/KANNI-Plan-Setup-0.9.235.exe",
-     "size": 122092317,
-     "sha256": "9e5ac82d0fb191a6910bbc49789e1b1b51c009267d122534dc6eadcca4bd74cd"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe",
+     "size": 122095429,
+     "sha256": "818d3c52ce57ee7b1d49eca7a52c750b871b6c383ee731c6880c5659184a0218"
     }
    ]
   }
