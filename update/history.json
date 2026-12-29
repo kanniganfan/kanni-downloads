@@ -1,7 +1,18 @@
 {
- "updated_at": 1798539467,
- "latest": "0.9.233",
+ "updated_at": 1798546507,
+ "latest": "0.9.234",
  "list": [
+  {
+   "version": "0.9.234",
+   "date": "2026-12-29 20:15",
+   "changes": [
+    "新增 GitHub 国外下载线路：https://github.com/kanniganfan/kanni-downloads 发布安装版、便携版整包与 DLL 云包；国外用户直连下载无需分片，支持 Range 断点续传。",
+    "客户端按系统语言选择镜像：中文系统优先 Gitee，其他语言优先 GitHub；一个镜像失败自动切换另一个，最后回退服务器更新源。",
+    "软件更新与 DLL 云包下载均支持 GitHub 镜像（服务器更新清单与 dll.json 下发 mirrors.github）；旧版本客户端自动忽略未知镜像并回退 Gitee / 服务器源。",
+    "关于页面新增 GitHub 仓库入口，与 Gitee 仓库并列显示；更新说明加入 0.9.234。",
+    "网站（React）：新增中文/英文双语切换与百科向量检索（/api/wiki/search），下载与更新页同时提供 Gitee 与 GitHub 两个仓库及发行版入口。"
+   ]
+  },
   {
    "version": "0.9.233",
    "date": "2026-12-29 18:17",
