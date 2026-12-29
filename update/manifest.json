@@ -1,51 +1,54 @@
 {
  "ok": true,
- "version": "0.9.236",
+ "version": "0.9.237",
  "channel": "stable",
- "date": "2026-12-30 04:52",
- "notes": "0.9.236：不再提供便携版下载（仅发布安装版，便携版仅开发测试打包）；设置页说明精简、网络改为「自动/国内/国外」三选；新增界面语言切换与 UI 配色；首页并入游戏与启动；插件商店重做（PAK+Lua 统一、购物车一键部署、图文发布、审核后同步 Gitee/GitHub 镜像）；Lua 管理器同款面板与热键；激活码重做；房间与网络线路下线。",
+ "date": "2026-12-30 07:03",
+ "notes": "0.9.237：剩余页面 i18n 与运行时翻译层；自定义配色纳入背景/面板/文字；商店可编辑已发布内容、发布即公开（未验证）+申请审查；举报三档警告与三次确认、合并投票/管理员合并、历史版本、通知中心（公告+系统通知）；Lua 选项滑块/开关与热键加载修复；PAK 侧栏文件夹树+商店图文详情；站点管理新增商店管理（官方 Lua/同意否决/下架/删除/屏蔽/可见性），PAK 与 Lua 可见性及激活码解锁特定模组；商店卡片点击弹窗详情。",
  "changes": [
-  "设置页：所有选项说明精简为一行；网络线路改为 自动 / 国内 / 国外；新增界面语言切换（简体中文 / English，标题栏亦提供快捷语言列表，替换原深浅切换按钮）；新增 UI 配色（夜航 / 极昼 / 黄铜军械 / 玄曜 / 自定义主色与辅色，参考 DLL 面板配色，即时生效）。",
-  "弹窗统一限制最大宽度不再横向铺满；DLL 不再区分有/无面板，一律以有面板 DLL 注入；底部更新提示改为纯文字「有可用更新」，点击弹出气泡显示软件与 DLL 版本信息及更新按钮，无更新时不显示。",
-  "首页并入「游戏与启动」全部功能（预检 / 启动并注入 / 修复 / 上报 / 设备绑定 / PAK 与 Lua 列表），保留战术白板入口；/game 重定向到首页；关于页改为常规软件样式（图标 + 版本 + 检查更新 + 可展开说明），不再展示下载仓库与重新下载入口。",
-  "所有数据加载顺序统一为：镜像（国内 Gitee / 国外 GitHub，自动按系统语言）→ 服务器兜底，涵盖更新清单、DLL 清单、百科、商店目录与 Lua 文本；国外线路不再经过国内直连源站。",
-  "插件商店重做：PAK + Lua 统一商店，官方 Lua 自动进入商店；浏览/搜索/分类、右上角「我的」（购物车 + 我发布的插件 + 一键部署）、图文详解（Markdown + 图片 + 封面）发布、管理员审核通过后自动同步 Gitee/GitHub 镜像。",
-  "Lua 插件管理：与游戏内 DLL 面板同款主题与布局；已下载未装载插件灰色斜纹可折叠；支持安装 / 删除 / 重置 / 原始 ini 编辑；局外设置热键（KModConfig\\<键名>.ini [Bindings]，支持组合键、鼠标键、长按/连发与冲突清除）。",
-  "站点管理：下线「房间」与「网络线路」（旧接口返回 410，首页不再统计房间）；激活码改为职位激活码（特级以上可选用途与创建/删除，标准管理可创建低于自己等级的职位码，可设置激活次数/有效期/吊销，用户在个人资料页兑换）；「房主」并入「成员」；用户职位只显示最高职位及最高职位未包含的其他职位；页签按权限显示。"
+  "i18n：插件商店、Lua 管理、PAK 管理、个人资料、商店审查/合并审批使用显式中英文词典；站点管理、战队、百科投稿、反馈、我的设备、首页、百科、图鉴等历史页面接入运行时翻译层（英文界面自动翻译文本与占位/提示属性，切回中文还原）。",
+  "自定义配色纳入背景 / 面板 / 文字：设置 → 外观 → 自定义新增背景、面板、文字取色器（uiBg/uiPanel/uiText），与主色/辅色一起即时生效并保存。",
+  "插件商店：点击卡片弹出详情弹窗（完整图文简介、标签、可见性、上传者、文件列表与操作）；「我的」可编辑已发布的 PAK 包与 Lua 插件并记录历史版本（最近 5 个）；玩家发布直接公开并标「未验证」，可点「申请审查」提交审核，通过标「审核通过」；重复哈希提示「已有该模组」；官方 Lua 自动审核通过。",
+  "举报体系三档：1–9 人黄色警告、10–49 人红色警告、≥50 人等待核查（不阻止下载）；被举报模组在商店卡片、我的列表、一键部署日志中按档位颜色文字警示；加入使用前需连续 3 次确认警告，确认后记住。",
+  "合并与合并投票：可对同类型模组发起合并提议、赞同/反对投票；管理员同意后合并（展示最新文件，旧版本进入合并历史）并通知双方上传者；新增模组版本历史。",
+  "通知中心：侧栏「通知」入口与未读红点，弹窗合并展示系统通知（审核、合并、举报等，可全部标为已读）与官方公告。",
+  "Lua 管理：新增与游戏内 DLL 面板一致的选项控件（开关、数值拖动条、下拉、文本、颜色、分页标签、恢复默认）；修复已设置快捷键无法加载的问题（与 DLL 相同规则读取 [Bindings]/[Mod] Key/[Hotkeys]/旧版 [Options] 热键，写回旧版热键选项同步 [Options] 并清理 .mode/.count）。",
+  "PAK 管理改为侧栏资源管理器：左侧文件夹树展开/收起（搜索、显示官方、批量选择），右侧显示文件详情与操作；商店目录按 SHA-256 收录时展示封面、标题、审核/举报标识、标签与图文介绍。",
+  "站点管理新增「商店管理」：PAK 与 Lua 统一管理——同意/否决、下架/重新上架、屏蔽/取消屏蔽、删除、可见性、官方 Lua 设为官方/取消官方、待处理合并审批；旧版官方 Lua 可见性设置（公开/登录用户/战队成员/队长·审核/管理员、白名单、备注）迁移保留并同步旧接口。",
+  "可见性对 PAK 与 Lua 通用：公开 / 登录用户 / 战队成员 / 队长·审核 / 管理员 / 激活码可见；非公开或已屏蔽条目不进入公开镜像目录，服务端按用户过滤首页、Lua 文本、购物车与部署清单；激活码支持多选「可见模组」，持有者兑换后解锁对应「激活码可见」的 PAK/Lua。"
  ],
- "file": "KANNI-Plan-Setup-0.9.236.exe",
- "sha256": "818d3c52ce57ee7b1d49eca7a52c750b871b6c383ee731c6880c5659184a0218",
- "size": 122095429,
- "published_at": 1798577557,
- "setup_file": "KANNI-Plan-Setup-0.9.236.exe",
- "setup_sha256": "818d3c52ce57ee7b1d49eca7a52c750b871b6c383ee731c6880c5659184a0218",
- "setup_size": 122095429,
+ "file": "KANNI-Plan-Setup-0.9.237.exe",
+ "sha256": "6f2a46b978ad7ad61c583b555b99c3350fba329ed7090812bdd6117784ef90f9",
+ "size": 122127265,
+ "published_at": 1798585421,
+ "setup_file": "KANNI-Plan-Setup-0.9.237.exe",
+ "setup_sha256": "6f2a46b978ad7ad61c583b555b99c3350fba329ed7090812bdd6117784ef90f9",
+ "setup_size": 122127265,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.237/KANNI-Plan-Setup-0.9.237.exe.part1",
      "size": 60000000,
-     "sha256": "7cddfe0c573450643eca4dc77d0e73299b2d091da14661400955c2680f50f477"
+     "sha256": "cd9f6468bdd30db3f186d29de9f7fbbc6f744e0fbab5f62b6e0e119893ab95eb"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.237/KANNI-Plan-Setup-0.9.237.exe.part2",
      "size": 60000000,
-     "sha256": "626cc5ac15f276c80c09be263bc9844bd2d4fde00816665952b03b29cc96826a"
+     "sha256": "f0b966d077b6b39d3d3085285d4dfdd3dab46c1eeb23f0c43e926d4657b33a5a"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe.part3",
-     "size": 2095429,
-     "sha256": "43cd6cb4ac6c6a8d943a2af927c8c362a2f4c68c4abc881a4d1ba1d83018f3d6"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.237/KANNI-Plan-Setup-0.9.237.exe.part3",
+     "size": 2127265,
+     "sha256": "8d63ecd614a91f48caee24135bee6f6364389ca65f288cb9d5c554234a518528"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.236/KANNI-Plan-Setup-0.9.236.exe",
-     "size": 122095429,
-     "sha256": "818d3c52ce57ee7b1d49eca7a52c750b871b6c383ee731c6880c5659184a0218"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.237/KANNI-Plan-Setup-0.9.237.exe",
+     "size": 122127265,
+     "sha256": "6f2a46b978ad7ad61c583b555b99c3350fba329ed7090812bdd6117784ef90f9"
     }
    ]
   }
