@@ -1,0 +1,74 @@
+{
+ "variant": "member",
+ "version": "0.2.8",
+ "sha256": "483e7a9a6107d4b263a8750ea733eb26a1edec89c12d6ebb3e70382579ff2fe6",
+ "size": 1658368,
+ "package": {
+  "name": "KModHook-cloud.zip",
+  "size": 27551403,
+  "sha256": "3d6030e29034f687d64044b7ae7d6558c4c9291bbd28ee6b2387ae9d785d705e",
+  "version": "0.2.8",
+  "files": [
+   {
+    "name": "KModHook.dll",
+    "size": 3977728,
+    "sha256": "f5b6b3c94f9fbb4d6644d617a4b3363bb93fa836635d10e933bb9fc99033a761"
+   },
+   {
+    "name": "KModHook_member.dll",
+    "size": 1658368,
+    "sha256": "483e7a9a6107d4b263a8750ea733eb26a1edec89c12d6ebb3e70382579ff2fe6"
+   },
+   {
+    "name": "KModInjector.exe",
+    "size": 220672,
+    "sha256": "4ab912074dc068306b87b445a1aa8c2d300e3b196f17ae6a0a2add4bfd172a37"
+   },
+   {
+    "name": "AppCore.dll",
+    "size": 1285632,
+    "sha256": "a15f308d6f7a3fdb24c3f9d2d56117fbe08992c5ec80f91c144be90becf37747"
+   },
+   {
+    "name": "Ultralight.dll",
+    "size": 1803264,
+    "sha256": "1cd89af8aa51c591dba8a61a70facf3d684a420f248b306a17b532eec9cc3fad"
+   },
+   {
+    "name": "UltralightCore.dll",
+    "size": 3436032,
+    "sha256": "9678888b9c4e6593d519543c49e185bb7330ce7bc53a0bc5851cc7a18ee18c3a"
+   },
+   {
+    "name": "WebCore.dll",
+    "size": 50381824,
+    "sha256": "b7d11ef8b7a586d408b0f4a485c8f9c1c0d19188d3bf2e52edf540b0e043be89"
+   },
+   {
+    "name": "resources/icudt67l.dat",
+    "size": 6463504,
+    "sha256": "454ea0ba9b8cf87a4a6f801e8a51eefae77e4ad6fc5183c3b7544b920bbbd591"
+   },
+   {
+    "name": "resources/cacert.pem",
+    "size": 219265,
+    "sha256": "91f37c55b354111137dd456aacb3a57592d5135478d81554f9c87ea37deaedb4"
+   },
+   {
+    "name": "kanni_ui5.html",
+    "size": 32024,
+    "sha256": "ea2ac994b5854efa1a6692638c6c17acacf9f8b11b2d8a68d0e2b9850c29b153"
+   }
+  ],
+  "mirrors": [
+   {
+    "name": "gitee",
+    "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/dll-0.2.8/KModHook-cloud.zip"
+   },
+   {
+    "name": "github",
+    "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/dll-0.2.8/KModHook-cloud.zip"
+   }
+  ]
+ }
+}

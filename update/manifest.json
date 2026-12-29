@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "version": "0.9.233",
+ "channel": "stable",
+ "date": "2026-12-29 18:17",
+ "notes": "0.9.233：启动即申请管理员权限（UAC）；进入软件自动检测软件 + DLL 云包更新，底部状态栏提示并可一键更新；安装版静默安装、便携版覆盖原位置并自动重启；软件与 DLL 都有更新时等全部完成再重启；关于页与网站加入 Gitee 仓库地址与更新说明。",
+ "changes": [
+  "启动自动申请管理员权限（UAC）：非管理员时以 RunAs 重新启动自身，确保 DLL 注入有效；拒绝授权则提示并退出。",
+  "进入软件自动检测更新（软件 + DLL 云包）：底部状态栏显示「发现新版本 vX · DLL 更新 vY」+「立即更新」按钮；支持稍后/详情。",
+  "一键更新并自动安装：安装版静默安装到原安装目录，便携版自动定位并覆盖原位置的便携版后重启；软件与 DLL 都有更新时等两者全部完成再重启，仅 DLL 更新不重启。",
+  "关于页面：新增 Gitee 下载与更新仓库地址（https://gitee.com/kanniganfan/kanni-downloads）与 0.9.233 更新说明；下载按钮改为下载校验后自动安装并重启。",
+  "网站：新增 /updates 下载与更新页（最新版本说明 + Gitee 链接），导航/页脚加 Gitee 仓库入口；服务端页面白名单放行 /updates 与 /maps。"
+ ],
+ "file": "KANNI-Plan-Portable-0.9.233.exe",
+ "sha256": "9ca2dfa1df161e3eea5ad6f3b915ba6a51fe8a7736ceaff7973f0f54a820bea2",
+ "size": 111124382,
+ "published_at": 1798539467,
+ "setup_file": "KANNI-Plan-Setup-0.9.233.exe",
+ "setup_sha256": "dbb1064cc3d5fd6569a5f18feb2c129da8b49a32ec74f88c740d390b99e15b04",
+ "setup_size": 122078414,
+ "mirrors": {
+  "gitee": {
+   "portable": [
+    {
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Portable-0.9.233.exe.part1",
+     "size": 60000000,
+     "sha256": "a7468e47522b5082f11d3a86a0d1009bc425ac65e99617dbb09b7d2136b5f29c"
+    },
+    {
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Portable-0.9.233.exe.part2",
+     "size": 51124382,
+     "sha256": "6dbbe53c3116c953dc73f362fa48e276df7368c3d030617887d87c14be7f68ae"
+    }
+   ],
+   "setup": [
+    {
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Setup%200.9.233.exe.part1",
+     "size": 60000000,
+     "sha256": "784cbc8b1eab4602e3a7d095d56febeca4e0398b2a35c4861a4a2f00838a5995"
+    },
+    {
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Setup%200.9.233.exe.part2",
+     "size": 60000000,
+     "sha256": "9a2f9a26701048ed7246e2a4bb075c130d39ad5a6473e6d90841a38fd5c560b1"
+    },
+    {
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Setup%200.9.233.exe.part3",
+     "size": 2078414,
+     "sha256": "55650b20ef4e0bf0e118f314b9450bd12e1993eda233091c6c47778679415231"
+    }
+   ]
+  },
+  "github": {
+   "portable": [
+    {
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Portable-0.9.233.exe",
+     "size": 111124382,
+     "sha256": "9ca2dfa1df161e3eea5ad6f3b915ba6a51fe8a7736ceaff7973f0f54a820bea2"
+    }
+   ],
+   "setup": [
+    {
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.233/KANNI-Plan-Setup-0.9.233.exe",
+     "size": 122078414,
+     "sha256": "dbb1064cc3d5fd6569a5f18feb2c129da8b49a32ec74f88c740d390b99e15b04"
+    }
+   ]
+  }
+ }
+}
