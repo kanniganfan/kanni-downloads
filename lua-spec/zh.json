@@ -1,0 +1,441 @@
+{
+ "schema": 1,
+ "version": "1.0",
+ "updated_at": "2026-12-31",
+ "kicker": "KANNI PLAN · LUA PLUGIN SPEC",
+ "title": "Lua 插件规范",
+ "intro": "这是 KANNI 插件系统的唯一规范：官方插件与玩家插件共用一套加载器，但校验强度不同。官方脚本必须通过官方签名；玩家脚本必须有规范头尾块；任何一项不通过，DLL 都不会执行该脚本。上传入口在「商店 → 发布插件」。",
+ "badges": [
+  "Lua 5.4",
+  "API 73",
+  "Reflect 74 函数 + NIL",
+  "DLL 0.1.45 · Core2 最终版",
+  "单文件 ≤ 2 MB",
+  "UTF-8",
+  "每 2 秒热重载"
+ ],
+ "docs": {
+  "md": "https://plan.rmsp.online/dl/docs/KANNI-Lua-Plugin-Spec-v1.md",
+  "json": "https://plan.rmsp.online/dl/docs/KANNI-Lua-Plugin-Spec-v1.json"
+ },
+ "sections": [
+  {
+   "id": "naming",
+   "title": "命名规范",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "类型",
+      "文件名",
+      "示例"
+     ],
+     "rows": [
+      [
+       "官方 Lua",
+       "kanni<数字>-<mod名称>.lua",
+       "kanni021-tacticalmap.lua"
+      ],
+      [
+       "官方 PAK",
+       "kanni<数字>-<名称>.pak",
+       "kanni021-tacticalmap.pak"
+      ],
+      [
+       "玩家 Lua",
+       "任意 xxx.lua，不能占用 kanni 前缀",
+       "my_crosshair.lua"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "官方编号由 KANNI 统一分配，数字不参与功能识别；配置文件按编号关联（KModConfig\\kanni021.ini）。",
+      "玩家插件按文件名生成配置 ID；同名文件后加载的会复用配置。",
+      "插件放在游戏的 Content\\Paks\\.kmod 下：散装 .lua，或一个子文件夹（可同时带 .pak）。",
+      "DLL 每 2 秒扫描目录签名；新增、替换、删除脚本都会热重载，不需要重启游戏。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "文件结构",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "头部必须是文件的第一段非空白内容；尾部必须是文件的最后一段非空白内容。中间是正常 Lua，结尾必须 return { ... }。"
+    },
+    {
+     "type": "code",
+     "text": "--[[KANNI-PLUGIN\nspec = 1\ntype = user                 -- official | user\nid = my_plugin              -- official 必须是 kanni001 这种\nname = 我的准星\nauthor = 你的名字\nversion = 1.0.0\napi = 73\nlua = 5.4\nbody_sha256 = 正文的 SHA-256（64 位小写十六进制）\nseal = 官方签名（玩家插件留空）\n]]\n\nlocal M = {}\n\nfunction M.init()\n  -- 初始化：只做一次\nend\n\nreturn M\n\n--[[KANNI-END\nid = my_plugin\nversion = 1.0.0\nbody_sha256 = 与头部相同\n]]"
+    },
+    {
+     "type": "note",
+     "text": "正文哈希怎么算：取头部结束 ]] 之后、尾部开始 --[[KANNI-END 之前的全部字节，去掉首尾空白（空格 / 制表符 / 换行），再算 SHA-256。这样「正文」就是玩家看到的脚本本身，复制进任何 SHA-256 工具都能对上。"
+    }
+   ]
+  },
+  {
+   "id": "fields",
+   "title": "字段、校验顺序与错误",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "字段",
+      "必填",
+      "说明"
+     ],
+     "rows": [
+      [
+       "spec",
+       "是",
+       "规范版本，当前固定 1"
+      ],
+      [
+       "type",
+       "是",
+       "official 或 user"
+      ],
+      [
+       "id",
+       "官方必填",
+       "官方为 kanni+数字；玩家可留空或自定义（≤48 字符）"
+      ],
+      [
+       "name",
+       "是",
+       "面板显示名，≤128 字节"
+      ],
+      [
+       "author",
+       "否",
+       "作者，≤96 字节"
+      ],
+      [
+       "version",
+       "是",
+       "语义化版本，如 1.0.0；头尾必须一致"
+      ],
+      [
+       "api",
+       "是",
+       "所需宿主 API；高于 DLL 的 API 会拒绝"
+      ],
+      [
+       "lua",
+       "是",
+       "固定 5.4"
+      ],
+      [
+       "body_sha256",
+       "是",
+       "正文哈希，头尾必须一致"
+      ],
+      [
+       "seal",
+       "官方必填",
+       "HMAC-SHA256（官方密钥，id + 换行 + 正文哈希）"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "校验顺序（DLL 逐条执行）：跳过 BOM/空白后，第一段必须是 --[[KANNI-PLUGIN。",
+      "--[[KANNI-END 必须存在，且之后只能有空白。",
+      "spec = 1、type 合法、version 合法。",
+      "1 ≤ api ≤ 73、lua = 5.4、name 非空。",
+      "正文哈希 = 头部声明 = 尾部声明。",
+      "官方：文件名必须是 kanni<数字>-，id 必须是 kanni+数字，seal 必须匹配。",
+      "玩家：不能占用 kanni 前缀。",
+      "脚本执行后必须 return 一个表；官方脚本还必须包含 kanni 字段（兼容旧版）。"
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "常见错误（KMod_lua.log）",
+      "含义"
+     ],
+     "rows": [
+      [
+       "missing --[[KANNI-END]]",
+       "缺尾部块"
+      ],
+      [
+       "body_sha256 mismatch",
+       "正文被改 / 哈希没更新"
+      ],
+      [
+       "official seal invalid",
+       "官方签名不对（非官方或被替换）"
+      ],
+      [
+       "api newer than DLL",
+       "插件要求的 API 高于当前 DLL"
+      ],
+      [
+       "lua version mismatch",
+       "不是 5.4"
+      ],
+      [
+       "content after KANNI-END",
+       "尾部块后还有内容"
+      ],
+      [
+       "script must return a table",
+       "脚本没有返回表"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lifecycle",
+   "title": "生命周期",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "扫描：DLL 每 2 秒比较 .kmod 目录签名（文件名 / 大小 / 修改时间）。没变就跳过，不重复解析。",
+      "重载：签名变化 ⇒ 重建 Lua 虚拟机 ⇒ 重新加载全部插件（与游戏内热更新一致）。",
+      "加载：读文件 → 规范校验 → luaL_loadbuffer → lua_pcall → 取返回表。",
+      "注册：读取 ver/version、author、panel_mode、options，写回 KModConfig\\<id>.ini。",
+      "初始化：调用 M.init()；插件在此注册动作、读取选项。",
+      "运行：插件函数由宿主动作 / 绘制回调驱动；不要自己起线程或死循环。"
+     ]
+    },
+    {
+     "type": "note",
+     "text": "失败不会影响其它插件：该文件被跳过，原因写入 KModConfig\\KMod_lua.log。上限 32 个插件，超过后新插件不加载。"
+    }
+   ]
+  },
+  {
+   "id": "official",
+   "title": "官方插件 vs 玩家插件",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      "官方",
+      "玩家"
+     ],
+     "rows": [
+      [
+       "文件名",
+       "kanni<数字>-名称.lua",
+       "任意 xxx.lua"
+      ],
+      [
+       "规范头尾",
+       "新脚本必须；旧脚本兼容",
+       "必须"
+      ],
+      [
+       "官方签名 seal",
+       "必须通过",
+       "不需要"
+      ],
+      [
+       "ID",
+       "kanni+数字",
+       "可自定义，不能用 kanni 前缀"
+      ],
+      [
+       "上传入口",
+       "管理员（商店 → 官方 Lua）",
+       "商店 → 发布插件（玩家 Lua）"
+      ],
+      [
+       "更新",
+       "随 DLL / 官方包覆盖，seal 防替换",
+       "玩家重新上传或本地替换"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "官方打包工具：python R-EA/_work/lua_sign.py --id kanni021 --name \"名称\" 输入.lua，自动写入 body_sha256 与 seal。seal 密钥只在官方工具与 DLL 内，玩家无法伪造。"
+    }
+   ]
+  },
+  {
+   "id": "panel",
+   "title": "面板 UI 规范",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "插件不要自绘设置窗口。用 options 表声明设置项，宿主自动生成控件并写回 KModConfig\\<id>.ini；插件用 host.opt_str / opt_int / opt_num 读取。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "type",
+      "控件",
+      "默认值"
+     ],
+     "rows": [
+      [
+       "bool",
+       "开关",
+       "true / false"
+      ],
+      [
+       "number",
+       "数字（可带 min/max）",
+       "120"
+      ],
+      [
+       "choice",
+       "下拉",
+       "choices 的第一项"
+      ],
+      [
+       "color",
+       "颜色",
+       "#4F8CFF"
+      ],
+      [
+       "string",
+       "输入框",
+       "空串"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "text": "options = {\n  { key = \"启用\", type = \"bool\",   default = true },\n  { key = \"颜色\", type = \"color\",  default = \"#4F8CFF\" },\n  { key = \"距离\", type = \"number\", default = 120, min = 10, max = 500 },\n  { key = \"模式\", type = \"choice\", default = \"全部\", choices = { \"全部\", \"仅敌人\" } },\n}\npanel_mode = \"all\"   -- all | overview | hidden（房主可覆盖）"
+    },
+    {
+     "type": "list",
+     "items": [
+      "绘制与坐标：统一用 host.w2s(worldX, worldY, worldZ) 转屏幕坐标；不要在插件里写死 1920×1080 像素。",
+      "用 host.screen() 取当前画布宽高做相对布局；文字宽度用 host.text_w，不要按字符数估算。",
+      "绘制接口：draw_line / draw_box / draw_fill / draw_text / draw_circle / draw_ring / draw_rbox / draw_rfill / draw_text_c / draw_line3d。",
+      "面板支持 1080p / 2K / 4K / 宽屏；H5 面板用 device_scale，绘制层由宿主统一缩放。",
+      "Lua UI Kit（API 72，与 DLL 面板同控件）：M.panel(pi) 里可用 ui_card / ui_section / ui_text / ui_button / ui_toggle / ui_slider / ui_choices / ui_input / ui_progress / ui_color；只在 panel(pi) 回调期间有效。",
+      "热键与状态：set_opt_default / set_opt_state / set_hotkey_state 可标记不可用与原因；host.toast(text, sec) 显示短暂提示；被房主限制时面板会如实显示「受限原因」。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "宿主 API 能力表（API 73）",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "通过 host 表调用。使用新接口前检查 host.api_version() >= 73 和 host.capabilities().actor_health_info。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "分类",
+      "代表接口"
+     ],
+     "rows": [
+      [
+       "玩家生命状态（API 73）",
+       "actor_health_info · actor_dead · actor_downed · actor_unconscious · actor_incapacitated · actor_can_act · actor_alive · actor_health_state · actor_hp"
+      ],
+      [
+       "读取与对象",
+       "actors · actor · actor_name · actor_loc · bone_pos · is_class · class_name · find_class · func_meta"
+      ],
+      [
+       "内存读写",
+       "r_u8 … r_f64 · w_u8 … w_ptr · w_*_obj · obj_alive · fstring · fname · wstr · tarray · readable"
+      ],
+      [
+       "调用与挂钩",
+       "call · call_native · func_flags · hook · unhook"
+      ],
+      [
+       "世界与本地状态",
+       "map_name · map_path · paths · world · pawn · weapon"
+      ],
+      [
+       "房间与联机",
+       "match_role · match_allow · net_report · net_room · steam_id · steam_name · game_uid · net_mode · collect_count · match_events · kick · ban"
+      ],
+      [
+       "界面与输入",
+       "draw_* · text_w · w2s · screen · opt_str/opt_int/opt_num/opt_set · key_down · mouse · mouse_buttons · ui_state · ui_cmd · toast · chat · broadcast"
+      ],
+      [
+       "数据、文件与网络",
+       "http_post · http_result · web_base · read_file · write_file · log · shot_read · score_read · trace · set_equip/get_equip · set_players/get_players · stats_summary · settings_rev"
+      ],
+      [
+       "Core2 通用反射 host.reflect",
+       "74 函数 + NIL：status/info/doctor/refresh · read_memory/write_memory/alloc_memory · find_class/class_info/list_properties/list_functions/find_objects · get_property/set_property/call_function/poll_call · hook_function/observe_function 等"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "完整签名以 DLL 的 host 表为准；调用不存在的 API 返回 nil，请先探测。host.api_version() 仍返回 73，反射能力位于独立子表 host.reflect。"
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "性能与硬限制",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "单文件 ≤ 2 MB；上传和 DLL 读取都按 UTF-8 处理。",
+      "最多 32 个插件同时加载；超出后新插件不加载。",
+      "Lua 运行在宿主线程：不要 while true、不要 os.execute、不要起线程。",
+      "HTTP 超时：连接 / 发送 5s，接收 10s；不要在每帧里发请求。",
+      "房间玩家最多 16 人；绘制每帧预算有限，复杂图形请缓存结果。",
+      "配置 / 日志路径统一走 host.paths()，不要写死盘符。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "version",
+   "title": "版本与兼容",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "version 用语义化版本：修复 +0.0.1，功能 +0.1.0，破坏性 +1.0.0。",
+      "api 是硬门槛：DLL 的 API 只会增加，不会让旧脚本失效；新脚本用新 API 时把 api 写成所需最低值。",
+      "官方新脚本必须重新签名；旧官方脚本（没有规范块）继续兼容，但建议尽快迁移。",
+      "替换官方文件会因 seal / 哈希不匹配被拒绝，日志会写明原因。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checklist",
+   "title": "提交清单",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "文件名符合规范（官方 kanni+数字，玩家不占用 kanni）。",
+      "头部在文件第一段，尾部在最后，尾部之后没有内容。",
+      "version / api / lua 填写正确；正文哈希头尾一致且与实际正文匹配。",
+      "脚本最后 return 一个表；官方 seal 已由官方工具生成且文件名与 id 一致。",
+      "没有死循环、阻塞 HTTP、写游戏目录以外的文件。",
+      "选项用 options 声明，没有自绘设置窗口；绘制用 w2s / screen，不写死分辨率。",
+      "上传后在「商店 → 我的」一键部署安装，并进游戏确认加载日志。"
+     ]
+    },
+    {
+     "type": "note",
+     "text": "官方插件由管理员在「商店 → 发布插件 → 官方 Lua 说明」维护；玩家插件在「商店 → 发布插件」提交。发布后立即公开并标记「未验证」，可申请审查。"
+    }
+   ]
+  }
+ ]
+}

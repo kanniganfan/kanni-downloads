@@ -1,0 +1,441 @@
+{
+ "schema": 1,
+ "version": "1.0",
+ "updated_at": "2026-12-31",
+ "kicker": "KANNI PLAN · LUA PLUGIN SPEC",
+ "title": "Lua Plugin Specification",
+ "intro": "The single specification of the KANNI plugin system: official and player plugins share one loader with different validation levels. Official scripts must pass the official seal; player scripts must include the spec header/footer blocks; any failure means the DLL will not run the script. Upload entry: Store → Publish.",
+ "badges": [
+  "Lua 5.4",
+  "API 73",
+  "Reflect 74 functions + NIL",
+  "DLL 0.1.45 · Core2 final",
+  "Single file ≤ 2 MB",
+  "UTF-8",
+  "Hot reload every 2 s"
+ ],
+ "docs": {
+  "md": "https://plan.rmsp.online/dl/docs/KANNI-Lua-Plugin-Spec-v1.md",
+  "json": "https://plan.rmsp.online/dl/docs/KANNI-Lua-Plugin-Spec-v1.json"
+ },
+ "sections": [
+  {
+   "id": "naming",
+   "title": "Naming",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Type",
+      "File name",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Official Lua",
+       "kanni<number>-<mod name>.lua",
+       "kanni021-tacticalmap.lua"
+      ],
+      [
+       "Official PAK",
+       "kanni<number>-<name>.pak",
+       "kanni021-tacticalmap.pak"
+      ],
+      [
+       "Player Lua",
+       "Any xxx.lua, must not use the kanni prefix",
+       "my_crosshair.lua"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Official numbers are assigned by KANNI; config files are keyed by number (KModConfig\\kanni021.ini).",
+      "Player plugins derive their config ID from the file name; later files with the same name reuse the config.",
+      "Place plugins under Content\\Paks\\.kmod: a loose .lua file, or a subfolder (which may also contain a .pak).",
+      "The DLL rescans directory signatures every 2 seconds; adding, replacing or removing scripts hot-reloads without restarting the game."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "File structure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The header must be the first non-blank content of the file; the footer must be the last non-blank content. Normal Lua goes in between, and it must end with return { ... }."
+    },
+    {
+     "type": "code",
+     "text": "--[[KANNI-PLUGIN\nspec = 1\ntype = user                 -- official | user\nid = my_plugin              -- official 必须是 kanni001 这种\nname = 我的准星\nauthor = 你的名字\nversion = 1.0.0\napi = 73\nlua = 5.4\nbody_sha256 = 正文的 SHA-256（64 位小写十六进制）\nseal = 官方签名（玩家插件留空）\n]]\n\nlocal M = {}\n\nfunction M.init()\n  -- 初始化：只做一次\nend\n\nreturn M\n\n--[[KANNI-END\nid = my_plugin\nversion = 1.0.0\nbody_sha256 = 与头部相同\n]]"
+    },
+    {
+     "type": "note",
+     "text": "How body_sha256 is computed: take every byte after the header closing ]] and before the footer opening --[[KANNI-END, trim leading/trailing whitespace (spaces / tabs / newlines), then SHA-256. The body is exactly the script the player sees, so any SHA-256 tool matches."
+    }
+   ]
+  },
+  {
+   "id": "fields",
+   "title": "Fields, validation order & errors",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Field",
+      "Required",
+      "Description"
+     ],
+     "rows": [
+      [
+       "spec",
+       "Yes",
+       "Spec version, currently fixed to 1"
+      ],
+      [
+       "type",
+       "Yes",
+       "official or user"
+      ],
+      [
+       "id",
+       "Official only",
+       "Official: kanni+number; player: optional/custom (≤48 chars)"
+      ],
+      [
+       "name",
+       "Yes",
+       "Panel display name, ≤128 bytes"
+      ],
+      [
+       "author",
+       "No",
+       "Author, ≤96 bytes"
+      ],
+      [
+       "version",
+       "Yes",
+       "Semantic version, e.g. 1.0.0; header and footer must match"
+      ],
+      [
+       "api",
+       "Yes",
+       "Required host API; rejected if higher than the DLL"
+      ],
+      [
+       "lua",
+       "Yes",
+       "Fixed to 5.4"
+      ],
+      [
+       "body_sha256",
+       "Yes",
+       "Body hash; header and footer must match"
+      ],
+      [
+       "seal",
+       "Official only",
+       "HMAC-SHA256 (official key over id + newline + body hash)"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Validation order (DLL, step by step): after BOM/whitespace, the first block must be --[[KANNI-PLUGIN.",
+      "--[[KANNI-END must exist and only whitespace may follow it.",
+      "spec = 1, valid type, valid version.",
+      "1 ≤ api ≤ 73, lua = 5.4, non-empty name.",
+      "Body hash = header declaration = footer declaration.",
+      "Official: file name must start with kanni<number>-, id must be kanni+number, seal must match.",
+      "Player: must not use the kanni prefix.",
+      "The script must return a table; official scripts must also contain the kanni field (legacy compatibility)."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Common errors (KMod_lua.log)",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "missing --[[KANNI-END]]",
+       "Footer block missing"
+      ],
+      [
+       "body_sha256 mismatch",
+       "Body changed / hash not updated"
+      ],
+      [
+       "official seal invalid",
+       "Official seal wrong (unofficial or replaced)"
+      ],
+      [
+       "api newer than DLL",
+       "Plugin requires a newer API than the DLL"
+      ],
+      [
+       "lua version mismatch",
+       "Not 5.4"
+      ],
+      [
+       "content after KANNI-END",
+       "Extra content after the footer block"
+      ],
+      [
+       "script must return a table",
+       "Script did not return a table"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lifecycle",
+   "title": "Lifecycle",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Scan: the DLL compares the .kmod directory signature every 2 seconds (name / size / mtime); unchanged directories are skipped.",
+      "Reload: signature change ⇒ rebuild the Lua VM ⇒ reload all plugins (same as in-game hot reload).",
+      "Load: read file → spec validation → luaL_loadbuffer → lua_pcall → take the returned table.",
+      "Register: read ver/version, author, panel_mode, options and write them back to KModConfig\\<id>.ini.",
+      "Init: call M.init(); register actions and read options here.",
+      "Run: plugin functions are driven by host actions / draw callbacks; never spawn threads or busy-loop."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Failures never affect other plugins: the file is skipped and the reason is written to KModConfig\\KMod_lua.log. Up to 32 plugins are loaded; extra ones are skipped."
+    }
+   ]
+  },
+  {
+   "id": "official",
+   "title": "Official vs player plugins",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Official",
+      "Player"
+     ],
+     "rows": [
+      [
+       "File name",
+       "kanni<number>-name.lua",
+       "Any xxx.lua"
+      ],
+      [
+       "Spec header/footer",
+       "Required for new scripts; legacy compatible",
+       "Required"
+      ],
+      [
+       "Official seal",
+       "Must pass",
+       "Not required"
+      ],
+      [
+       "ID",
+       "kanni+number",
+       "Custom, cannot use kanni prefix"
+      ],
+      [
+       "Upload entry",
+       "Admins (Store → Official Lua)",
+       "Store → Publish (player Lua)"
+      ],
+      [
+       "Updates",
+       "Shipped with DLL / official package; seal prevents tampering",
+       "Re-upload or replace locally"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Official packaging tool: python R-EA/_work/lua_sign.py --id kanni021 --name \"Name\" input.lua writes body_sha256 and seal automatically. The seal key lives only in the official tool and the DLL."
+    }
+   ]
+  },
+  {
+   "id": "panel",
+   "title": "Panel UI spec",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do not draw your own settings window. Declare options in the options table; the host renders controls and writes them to KModConfig\\<id>.ini. Read them with host.opt_str / opt_int / opt_num."
+    },
+    {
+     "type": "table",
+     "head": [
+      "type",
+      "Control",
+      "Default"
+     ],
+     "rows": [
+      [
+       "bool",
+       "Switch",
+       "true / false"
+      ],
+      [
+       "number",
+       "Number (optional min/max)",
+       "120"
+      ],
+      [
+       "choice",
+       "Dropdown",
+       "First item of choices"
+      ],
+      [
+       "color",
+       "Color",
+       "#4F8CFF"
+      ],
+      [
+       "string",
+       "Text input",
+       "Empty string"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "text": "options = {\n  { key = \"启用\", type = \"bool\",   default = true },\n  { key = \"颜色\", type = \"color\",  default = \"#4F8CFF\" },\n  { key = \"距离\", type = \"number\", default = 120, min = 10, max = 500 },\n  { key = \"模式\", type = \"choice\", default = \"全部\", choices = { \"全部\", \"仅敌人\" } },\n}\npanel_mode = \"all\"   -- all | overview | hidden（房主可覆盖）"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Coordinates: always convert with host.w2s(worldX, worldY, worldZ); never hard-code 1920×1080 pixels.",
+      "Use host.screen() for relative layout and host.text_w for text width (do not estimate from character count).",
+      "Draw calls: draw_line / draw_box / draw_fill / draw_text / draw_circle / draw_ring / draw_rbox / draw_rfill / draw_text_c / draw_line3d.",
+      "Panels support 1080p / 2K / 4K / ultrawide; H5 panels use device_scale and the host scales the draw layer.",
+      "Lua UI Kit (API 72, same controls as the DLL panel): inside M.panel(pi) use ui_card / ui_section / ui_text / ui_button / ui_toggle / ui_slider / ui_choices / ui_input / ui_progress / ui_color; valid only during the panel(pi) callback.",
+      "Hotkeys & state: set_opt_default / set_opt_state / set_hotkey_state mark options unavailable with a reason; host.toast(text, sec) shows a short toast; host restrictions are shown as-is."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "Host API capabilities (API 73)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Call through the host table. Before using a new interface check host.api_version() >= 73 and host.capabilities().actor_health_info."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Category",
+      "Representative APIs"
+     ],
+     "rows": [
+      [
+       "Actor health (API 73)",
+       "actor_health_info · actor_dead · actor_downed · actor_unconscious · actor_incapacitated · actor_can_act · actor_alive · actor_health_state · actor_hp"
+      ],
+      [
+       "Reading & objects",
+       "actors · actor · actor_name · actor_loc · bone_pos · is_class · class_name · find_class · func_meta"
+      ],
+      [
+       "Memory",
+       "r_u8 … r_f64 · w_u8 … w_ptr · w_*_obj · obj_alive · fstring · fname · wstr · tarray · readable"
+      ],
+      [
+       "Call & hook",
+       "call · call_native · func_flags · hook · unhook"
+      ],
+      [
+       "World & local state",
+       "map_name · map_path · paths · world · pawn · weapon"
+      ],
+      [
+       "Rooms & networking",
+       "match_role · match_allow · net_report · net_room · steam_id · steam_name · game_uid · net_mode · collect_count · match_events · kick · ban"
+      ],
+      [
+       "UI & input",
+       "draw_* · text_w · w2s · screen · opt_str/opt_int/opt_num/opt_set · key_down · mouse · mouse_buttons · ui_state · ui_cmd · toast · chat · broadcast"
+      ],
+      [
+       "Data, files & network",
+       "http_post · http_result · web_base · read_file · write_file · log · shot_read · score_read · trace · set_equip/get_equip · set_players/get_players · stats_summary · settings_rev"
+      ],
+      [
+       "Core2 reflection host.reflect",
+       "74 functions + NIL: status/info/doctor/refresh · read_memory/write_memory/alloc_memory · find_class/class_info/list_properties/list_functions/find_objects · get_property/set_property/call_function/poll_call · hook_function/observe_function …"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Exact signatures follow the DLL host table. Calling a missing API returns nil; probe first. host.api_version() still returns 73; reflection lives in the separate host.reflect sub-table."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Performance & hard limits",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Single file ≤ 2 MB; uploads and DLL reads use UTF-8.",
+      "At most 32 plugins loaded at once; extra plugins are skipped.",
+      "Lua runs on the host thread: no while true, no os.execute, no threads.",
+      "HTTP timeouts: connect/send 5 s, receive 10 s; never send requests every frame.",
+      "Rooms hold at most 16 players; per-frame draw budget is limited — cache complex shapes.",
+      "Use host.paths() for config/log paths; never hard-code drive letters."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "version",
+   "title": "Versioning & compatibility",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use semantic versions: fixes +0.0.1, features +0.1.0, breaking +1.0.0.",
+      "api is a hard gate: DLL APIs only grow and never break old scripts; set api to the minimum you need.",
+      "New official scripts must be re-signed; legacy official scripts without the spec block stay compatible but should migrate.",
+      "Replacing official files is rejected on seal / hash mismatch, and the reason is logged."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checklist",
+   "title": "Submission checklist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "File name follows the rules (official kanni+number; players must not use kanni).",
+      "Header is the first block, footer is the last, nothing after the footer.",
+      "version / api / lua are correct; body hash matches header, footer and actual body.",
+      "The script returns a table; official seal generated by the official tool and matches the id.",
+      "No busy loops, blocking HTTP, or writes outside the game directory.",
+      "Options are declared via options (no custom settings window); drawing uses w2s / screen, no hard-coded resolution.",
+      "After uploading, install via Store → My items one-click deploy and check the load log in game."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Official plugins are maintained by admins under Store → Publish → Official Lua notes; player plugins are submitted under Store → Publish. Published items are public immediately as Unverified and can request review."
+    }
+   ]
+  }
+ ]
+}
