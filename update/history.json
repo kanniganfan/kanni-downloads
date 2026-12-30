@@ -1,7 +1,15 @@
 {
- "updated_at": 1798631359,
- "latest": "0.9.239",
+ "updated_at": 1798641386,
+ "latest": "0.9.240",
  "list": [
+  {
+   "version": "0.9.240",
+   "date": "2026-12-30 22:36",
+   "changes": [
+    "修复商店「我的」点击「编辑」无反应：根因是 /api/app/store/mine 之前仍路由到旧版 app_assets 实现，返回的 tags 是数据库原始 JSON 字符串、且没有玩家 Lua 列表与 desc_md，前端解析 tags 抛 TypeError 导致弹窗未打开。现将该接口交由 app_store.my_items 处理，返回 tags 数组、desc_md、lua 列表、verified/visibility 等完整字段。",
+    "修复后玩家发布的 Lua 也会出现在「我的 → 我发布的插件」中并可编辑（回填代码与版本号）；前端新增 tagsOf() 兼容数组/JSON 字符串，openEditRelease/openEditLua 增加 try/catch 与「打开编辑失败」提示。"
+   ]
+  },
   {
    "version": "0.9.239",
    "date": "2026-12-30 19:49",

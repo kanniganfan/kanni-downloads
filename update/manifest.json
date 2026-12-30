@@ -1,45 +1,46 @@
 {
  "ok": true,
- "version": "0.9.239",
+ "version": "0.9.240",
  "channel": "stable",
- "date": "2026-12-30 19:49",
- "notes": "0.9.239：站点管理「商店管理」卡片紧凑化——列表改为多列自适应网格（每列最小 316px，宽屏一屏 3 列以上），单卡收紧为小封面 + 标题/标签 + 元信息 + 可见性/举报 + 操作栏，字体、间距、标签和按钮整体压缩，一屏显示更多模组；窄屏自动单列。",
+ "date": "2026-12-30 22:36",
+ "notes": "0.9.240：修复商店「我的」中已发布内容点击「编辑」无反应——服务端 /api/app/store/mine 改由统一商店 app_store 处理（tags 为数组、含 desc_md 与玩家 Lua 列表及审核/可见性字段），前端 tags 解析容错并在打开失败时提示。",
  "changes": [
-  "站点管理 · 商店管理卡片紧凑化：多列自适应网格（宽屏一屏 3 列以上，窄屏单列），单卡小封面 44×34、标题 13px、标签 18px 高、元信息与可见性/举报行 11px、操作按钮 24px 高并统一收进卡片底部操作栏；一屏可显示更多模组。"
+  "修复商店「我的」点击「编辑」无反应：根因是 /api/app/store/mine 之前仍路由到旧版 app_assets 实现，返回的 tags 是数据库原始 JSON 字符串、且没有玩家 Lua 列表与 desc_md，前端解析 tags 抛 TypeError 导致弹窗未打开。现将该接口交由 app_store.my_items 处理，返回 tags 数组、desc_md、lua 列表、verified/visibility 等完整字段。",
+  "修复后玩家发布的 Lua 也会出现在「我的 → 我发布的插件」中并可编辑（回填代码与版本号）；前端新增 tagsOf() 兼容数组/JSON 字符串，openEditRelease/openEditLua 增加 try/catch 与「打开编辑失败」提示。"
  ],
- "file": "KANNI-Plan-Setup-0.9.239.exe",
- "sha256": "1dc6dca3c69976d0f5f73a90d491dee9e047effb238831e3a562d366a00b065a",
- "size": 122129948,
- "published_at": 1798631359,
- "setup_file": "KANNI-Plan-Setup-0.9.239.exe",
- "setup_sha256": "1dc6dca3c69976d0f5f73a90d491dee9e047effb238831e3a562d366a00b065a",
- "setup_size": 122129948,
+ "file": "KANNI-Plan-Setup-0.9.240.exe",
+ "sha256": "a98f116b057168b5c807856ff3cafc157617af7aa93d872ca7ee1d6ab35dc0b7",
+ "size": 122130416,
+ "published_at": 1798641386,
+ "setup_file": "KANNI-Plan-Setup-0.9.240.exe",
+ "setup_sha256": "a98f116b057168b5c807856ff3cafc157617af7aa93d872ca7ee1d6ab35dc0b7",
+ "setup_size": 122130416,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.240/KANNI-Plan-Setup-0.9.240.exe.part1",
      "size": 60000000,
-     "sha256": "5bf53b3cbffa6e34a2638503398490c76fabd97ac8f888fc5410739b043268ed"
+     "sha256": "cf8827282b0d3ddff28bab12c456efa80b2b52ef78d6cc8497144ddd7832ad03"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.240/KANNI-Plan-Setup-0.9.240.exe.part2",
      "size": 60000000,
-     "sha256": "ea36268cdd3129745b3fd2c990ce8afd3046d9008f36f9c75bb3d451ae7515d7"
+     "sha256": "08c648cfb00155a7e24b9506620cd25af0c621d2c563c08deedeed4142acd005"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe.part3",
-     "size": 2129948,
-     "sha256": "3f063627a2b37d77ef548b6cb9e4cfd169982fdc49fb1e4257333728e0d64fd0"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.240/KANNI-Plan-Setup-0.9.240.exe.part3",
+     "size": 2130416,
+     "sha256": "8466438d1d7b05a6bdcbf45921a23b1bb84b4b76efec46777c375d4eb31b0c4a"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe",
-     "size": 122129948,
-     "sha256": "1dc6dca3c69976d0f5f73a90d491dee9e047effb238831e3a562d366a00b065a"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.240/KANNI-Plan-Setup-0.9.240.exe",
+     "size": 122130416,
+     "sha256": "a98f116b057168b5c807856ff3cafc157617af7aa93d872ca7ee1d6ab35dc0b7"
     }
    ]
   }
