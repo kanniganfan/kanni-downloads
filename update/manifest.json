@@ -1,49 +1,47 @@
 {
  "ok": true,
- "version": "0.9.247",
+ "version": "0.9.248",
  "channel": "stable",
- "date": "2026-12-31 04:17",
- "notes": "0.9.247：首页背景轮播（≤10 条，每条持续时间/视频静音/自配音频，全局切换时间与方式默认溶解）；展示时间（年/月/天/时，最多 1 年）；站点管理自定义预览选框（显示区域不拉伸素材）；首页背景占 80% 界面、开始游戏移至右下角更小、轮播内容左下角、滚动后开始按钮固定右上角；右上角声音角标静音；切换界面淡出音频、启动游戏/隐藏托盘停止并卸载视频；保存后首页热刷新；账户胶囊内退出按钮。",
+ "date": "2026-12-31 04:35",
+ "notes": "0.9.248：首页背景自定义预览位改为剪裁选框（预览完整显示素材不裁切不拉伸；拖动/缩放选框选择首页显示的背景内容；首页只显示选框内区域并按原比例完整显示，不拉伸、不二次裁切）；首页背景热加载改为每 5 秒轮询，保存后自动更新更快。",
  "changes": [
-  "首页背景轮播与媒体：最多 10 条背景；每条可设持续时间（0=跟随全局 2–600 秒）、视频静音/原声、自配背景音频（URL/上传，循环，音量 0–100%）；全局切换时间 2–120 秒与切换方式（溶解[默认]/滑动/缩放）；背景右上方声音角标点击静音（本机持久化）。",
-  "展示时间：站点管理可设 年/月/天/时（最多 1 年，满 1 年不可再设月天时；未满 1 年可设月 0–11/天 0–30/时 0–23；全 0 长期展示）；到期后首页自动回退默认背景。",
-  "站点管理自定义预览区域：预览位置支持 右侧/左侧/上方/下方/自定义；自定义为画布选框（拖动/缩放/数值 X Y 宽 高 %），选框=首页背景显示区域，素材按原比例 cover 显示（不拉伸、不改变素材）。",
-  "首页布局与媒体策略：有背景时占约 80% 界面并隐藏默认背景装饰；轮播标题/描述左下角；开始游戏变小在右下角，辅助按钮与路径在其下方；页面向下滚动时开始游戏固定右上角不滚出界面；保存后首页自动热加载刷新；切换其他界面淡出音频并暂停轮播；启动游戏/隐藏到托盘立即停止并卸载视频（最小化不触发）；回到首页恢复。",
-  "侧栏账户胶囊：退出（登出）SVG 包含在用户胶囊内右侧，悬浮气泡展开时显示在胶囊右端，不再作为独立气泡小点。"
+  "自定义预览位改为剪裁选框：站点管理预览完整显示素材（按原始宽高比，不裁切、不拉伸）；拖动/缩放选框或用数值设置 X/Y/宽/高 %，从完整素材中选择首页要显示的背景内容。",
+  "首页按选框显示：只显示选框内区域，并按原比例缩放后完整显示在背景区域（不拉伸、不二次裁切；比例不一致时用面板底色留边居中）。",
+  "首页背景热加载改为每 5 秒静默轮询（叠加窗口聚焦、切回首页、页面可见时刷新），站点管理保存后首页更快自动更新。"
  ],
- "file": "KANNI-Plan-Setup-0.9.247.exe",
- "sha256": "701fbb94824f3ec7997100dd514085ebfc331907814f70d4e0f37bdd4c005b2e",
- "size": 122149885,
- "published_at": 1798661848,
- "setup_file": "KANNI-Plan-Setup-0.9.247.exe",
- "setup_sha256": "701fbb94824f3ec7997100dd514085ebfc331907814f70d4e0f37bdd4c005b2e",
- "setup_size": 122149885,
+ "file": "KANNI-Plan-Setup-0.9.248.exe",
+ "sha256": "f3346a3f6ef03ad7d8df89bde3cf35cee6463305cdf2a8547d23e2423c20bfc1",
+ "size": 122150459,
+ "published_at": 1798662940,
+ "setup_file": "KANNI-Plan-Setup-0.9.248.exe",
+ "setup_sha256": "f3346a3f6ef03ad7d8df89bde3cf35cee6463305cdf2a8547d23e2423c20bfc1",
+ "setup_size": 122150459,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe.part1",
      "size": 60000000,
-     "sha256": "fa890b7684962f42763879828a6b1d211842065d60ef3ca11dbbc11710d9b2d8"
+     "sha256": "b5caa9af02769aeb11bbb131de09d5358d5568cbacc1b6c3da0432eade75fab1"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe.part2",
      "size": 60000000,
-     "sha256": "b6e044f48f6be2617deb4dbcf1a5bddd655de22af5cfa239076217a859389cf9"
+     "sha256": "b6e51657a78c996f7d4a648eec666ba0d408eed9550b3254870b6b3a3eec3584"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe.part3",
-     "size": 2149885,
-     "sha256": "720e7a88d76a06c299e78d6b75340777d8c697dbff657df170e6470b05c971f0"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe.part3",
+     "size": 2150459,
+     "sha256": "d5c8f936febf047b5bcfbbfbd5ee84886faff1291ddfb14cc9634263b4965bc8"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe",
-     "size": 122149885,
-     "sha256": "701fbb94824f3ec7997100dd514085ebfc331907814f70d4e0f37bdd4c005b2e"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe",
+     "size": 122150459,
+     "sha256": "f3346a3f6ef03ad7d8df89bde3cf35cee6463305cdf2a8547d23e2423c20bfc1"
     }
    ]
   }
