@@ -1,48 +1,49 @@
 {
  "ok": true,
- "version": "0.9.246",
+ "version": "0.9.247",
  "channel": "stable",
- "date": "2026-12-31 03:02",
- "notes": "0.9.246：侧栏收起按钮移到标题栏顶部；新版侧栏（悬浮气泡）为竖排星光小点，鼠标进入左侧区域自动展开最近光点为磨砂玻璃胶囊；开始游戏按钮更大更高；首页背景可配置（站点管理 → 首页背景，仅特级管理及以上，图片/GIF/视频链接或上传，标题 20 字/描述 100 字）；可用更新图标移到右上角通知铃铛旁；设置新增启动游戏后隐藏到托盘。",
+ "date": "2026-12-31 04:17",
+ "notes": "0.9.247：首页背景轮播（≤10 条，每条持续时间/视频静音/自配音频，全局切换时间与方式默认溶解）；展示时间（年/月/天/时，最多 1 年）；站点管理自定义预览选框（显示区域不拉伸素材）；首页背景占 80% 界面、开始游戏移至右下角更小、轮播内容左下角、滚动后开始按钮固定右上角；右上角声音角标静音；切换界面淡出音频、启动游戏/隐藏托盘停止并卸载视频；保存后首页热刷新；账户胶囊内退出按钮。",
  "changes": [
-  "侧栏收起/展开按钮移到顶部标题栏最左侧（圆形面板 SVG 图标）；新版侧栏收起后整体隐藏，只留竖排星光小点悬浮在内容上，鼠标进入左侧区域自动展开距鼠标最近的光点（不必精确停在光点上），放大成磨砂玻璃胶囊并显现图标与文字；首页辅助按钮不再弹原生 title 气泡。",
-  "首页「开始游戏」按钮更大更高（300px 宽、27px 字号、36px 图标）；新增可配置首页背景：站点管理 → 首页背景（仅特级管理及以上可见/可设置），支持图片 / GIF / 视频——链接床 URL 或上传（图片/GIF ≤12MB，视频 ≤48MB），支持标题（≤20 字）与简短描述（≤100 字）；未设置/恢复默认时使用默认背景。",
-  "可用更新提示从底部状态栏移到标题栏右上角：SVG 下载图标 + 橙色提示点，与通知铃铛并排，仅在有更新或更新进行中时显示，点击弹出更新详情。",
-  "设置 → 窗口与启动 新增「启动后隐藏到托盘」：启动并注入游戏成功后自动隐藏到系统托盘（双击托盘图标恢复，右键可退出）。"
+  "首页背景轮播与媒体：最多 10 条背景；每条可设持续时间（0=跟随全局 2–600 秒）、视频静音/原声、自配背景音频（URL/上传，循环，音量 0–100%）；全局切换时间 2–120 秒与切换方式（溶解[默认]/滑动/缩放）；背景右上方声音角标点击静音（本机持久化）。",
+  "展示时间：站点管理可设 年/月/天/时（最多 1 年，满 1 年不可再设月天时；未满 1 年可设月 0–11/天 0–30/时 0–23；全 0 长期展示）；到期后首页自动回退默认背景。",
+  "站点管理自定义预览区域：预览位置支持 右侧/左侧/上方/下方/自定义；自定义为画布选框（拖动/缩放/数值 X Y 宽 高 %），选框=首页背景显示区域，素材按原比例 cover 显示（不拉伸、不改变素材）。",
+  "首页布局与媒体策略：有背景时占约 80% 界面并隐藏默认背景装饰；轮播标题/描述左下角；开始游戏变小在右下角，辅助按钮与路径在其下方；页面向下滚动时开始游戏固定右上角不滚出界面；保存后首页自动热加载刷新；切换其他界面淡出音频并暂停轮播；启动游戏/隐藏到托盘立即停止并卸载视频（最小化不触发）；回到首页恢复。",
+  "侧栏账户胶囊：退出（登出）SVG 包含在用户胶囊内右侧，悬浮气泡展开时显示在胶囊右端，不再作为独立气泡小点。"
  ],
- "file": "KANNI-Plan-Setup-0.9.246.exe",
- "sha256": "327c53e5a30c1ee19dbbac42c946fff357b834e6d03ce98ed0b06e9e8a631d81",
- "size": 122141761,
- "published_at": 1798657352,
- "setup_file": "KANNI-Plan-Setup-0.9.246.exe",
- "setup_sha256": "327c53e5a30c1ee19dbbac42c946fff357b834e6d03ce98ed0b06e9e8a631d81",
- "setup_size": 122141761,
+ "file": "KANNI-Plan-Setup-0.9.247.exe",
+ "sha256": "701fbb94824f3ec7997100dd514085ebfc331907814f70d4e0f37bdd4c005b2e",
+ "size": 122149885,
+ "published_at": 1798661848,
+ "setup_file": "KANNI-Plan-Setup-0.9.247.exe",
+ "setup_sha256": "701fbb94824f3ec7997100dd514085ebfc331907814f70d4e0f37bdd4c005b2e",
+ "setup_size": 122149885,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.246/KANNI-Plan-Setup-0.9.246.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe.part1",
      "size": 60000000,
-     "sha256": "051e62bd1e69280bab008b2142410cc83bbd0d0eefdf870b1947047c2f68546b"
+     "sha256": "fa890b7684962f42763879828a6b1d211842065d60ef3ca11dbbc11710d9b2d8"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.246/KANNI-Plan-Setup-0.9.246.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe.part2",
      "size": 60000000,
-     "sha256": "bdcc4a0aef29b5b5aeb3949806a51a45e654e3d67b7d9cad7da3744b2d8ea29d"
+     "sha256": "b6e044f48f6be2617deb4dbcf1a5bddd655de22af5cfa239076217a859389cf9"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.246/KANNI-Plan-Setup-0.9.246.exe.part3",
-     "size": 2141761,
-     "sha256": "cd287d9720d85517604192d10b3ba2adcdc1cfa98ab874dcba64b4d89b9bdbf5"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe.part3",
+     "size": 2149885,
+     "sha256": "720e7a88d76a06c299e78d6b75340777d8c697dbff657df170e6470b05c971f0"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.246/KANNI-Plan-Setup-0.9.246.exe",
-     "size": 122141761,
-     "sha256": "327c53e5a30c1ee19dbbac42c946fff357b834e6d03ce98ed0b06e9e8a631d81"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.247/KANNI-Plan-Setup-0.9.247.exe",
+     "size": 122149885,
+     "sha256": "701fbb94824f3ec7997100dd514085ebfc331907814f70d4e0f37bdd4c005b2e"
     }
    ]
   }
