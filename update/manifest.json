@@ -1,48 +1,48 @@
 {
  "ok": true,
- "version": "0.9.241",
+ "version": "0.9.242",
  "channel": "stable",
- "date": "2026-12-30 23:38",
- "notes": "0.9.241：进入软件后并行预加载全部界面分包 + keep-alive 页面缓存（切走不销毁、切回秒开、恢复滚动位置）；本机持久缓存商店/我的/购物车/通知/公告/团队并 SWR 静默刷新；商店数据源改为 Gitee/GitHub 镜像优先（服务器仅补充受限/新条目并更新实时字段）；商店方块缩小、点击后详情弹窗上下左右居中。",
+ "date": "2026-12-31 00:39",
+ "notes": "0.9.242：激活码可见模组管理完善（新建与改模组弹窗、模组存在校验）；可见性（含激活码可见）/屏蔽/删除/官方认证仅管理员及以上可操作，审核员只做同意/否决/上下架，成员不能管理激活码；商店新增热度与侧栏筛选（分类/排序/时间/标签/仅审核通过），数据源改为小角标并精简商店冗余细节。",
  "changes": [
-  "界面加载与缓存：进入软件后并行预加载全部 20 个界面分包；桌面端 router-view 使用 keep-alive 缓存已访问页面（切走不销毁组件与输入，切回即刻恢复，并记忆每页滚动位置；仅登录身份变化时重建）。",
-  "极致缓存：cache.js 新增本机 localStorage 持久缓存（时间戳/容量上限/旧条目淘汰，按身份隔离）与 SWR（先返回本机缓存，后台静默刷新）；团队/战队、商店目录/我的/购物车、通知与公告（notices:v1:<用户>）落盘，冷启动先秒开缓存再刷新，通知弹窗先展示上次缓存。",
-  "商店数据源修正：已登录时不再被服务器整份覆盖目录，始终以 Gitee / GitHub 镜像为主数据源；服务器仅补充镜像中尚无的条目（受限可见/刚发布未同步）并覆盖审核/举报/可见性实时字段，标注「镜像 + 服务器补充」。",
-  "商店 UI：方块缩小（网格最小 206px、封面 86px、标题/标签/按钮收紧）；点击卡片弹出的详情弹窗使用 align-center + append-to-body，在窗口上下左右正中居中显示。"
+  "权限：服务端 is_admin_level（标准管理/特级管理/开发者/站点管理）才可设置可见性（含「激活码可见」）、屏蔽、删除、官方认证；审核员仅可同意/否决/上下架；成员无 key.manage 无法创建/修改激活码。管理员及以上查看「激活码可见」模组始终全部可见；前端商店管理按权限隐藏可见性/屏蔽/官方/删除入口。",
+  "激活码可见模组：新建激活码可多选可见 PAK/Lua，新增「改模组」弹窗（/api/admin/codes/update {id, items}）；_norm_items 校验模组存在并过滤无效引用；兑换后通过 store_item_access 解锁，受限条目由服务器补充进商店。",
+  "商店热度：新增 store_heat 表（加入使用计数），视图/首页/镜像目录返回 heat，用于「最热」排序。",
+  "商店界面：数据源改为标题旁小角标（Gitee/GitHub/服务器/本地，悬浮显示完整说明），删除副标题与卡片提示等冗余细节；侧栏新增筛选：分类、排序（最新/最热/名称）、时间（全部/7/30/90 天）、标签（自动汇总可点选）、仅审核通过、重置筛选。"
  ],
- "file": "KANNI-Plan-Setup-0.9.241.exe",
- "sha256": "cac50bca160332dbfd3949063be32d9991c28939760606dbb429a5a2e60762cf",
- "size": 122134187,
- "published_at": 1798645107,
- "setup_file": "KANNI-Plan-Setup-0.9.241.exe",
- "setup_sha256": "cac50bca160332dbfd3949063be32d9991c28939760606dbb429a5a2e60762cf",
- "setup_size": 122134187,
+ "file": "KANNI-Plan-Setup-0.9.242.exe",
+ "sha256": "a5e27e69d32ac9dd08f7f53a6060de8eb97f2df7f7fa35b14bd2281d3eb6521f",
+ "size": 122135340,
+ "published_at": 1798648745,
+ "setup_file": "KANNI-Plan-Setup-0.9.242.exe",
+ "setup_sha256": "a5e27e69d32ac9dd08f7f53a6060de8eb97f2df7f7fa35b14bd2281d3eb6521f",
+ "setup_size": 122135340,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.241/KANNI-Plan-Setup-0.9.241.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.242/KANNI-Plan-Setup-0.9.242.exe.part1",
      "size": 60000000,
-     "sha256": "5adafd211a3f6d9392e14acb6c9b61ef946e6d64b57db14721a97e139774997e"
+     "sha256": "6ae595a44d43710c0f972f6f3e8dc5798e01af7373f641285e368fa0d357711c"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.241/KANNI-Plan-Setup-0.9.241.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.242/KANNI-Plan-Setup-0.9.242.exe.part2",
      "size": 60000000,
-     "sha256": "a75e01dfc9f42be3efd8d0ff19d051f4a1b5e96ba3eaeb34e23292fae73ffa6b"
+     "sha256": "5fd9c0b13ab741a7f26fe6e0e97ce815817fd5e6353181458fe9c010c5984f98"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.241/KANNI-Plan-Setup-0.9.241.exe.part3",
-     "size": 2134187,
-     "sha256": "d4eb1b2ce8c69fae0f38eefd320c6248a60e885ef9a5729171eff9e72ed2d7c3"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.242/KANNI-Plan-Setup-0.9.242.exe.part3",
+     "size": 2135340,
+     "sha256": "f60c9e155855955a9dc9bcb3edd483d0ddbd3d144b87bcd47538f4fd92c60abe"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.241/KANNI-Plan-Setup-0.9.241.exe",
-     "size": 122134187,
-     "sha256": "cac50bca160332dbfd3949063be32d9991c28939760606dbb429a5a2e60762cf"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.242/KANNI-Plan-Setup-0.9.242.exe",
+     "size": 122135340,
+     "sha256": "a5e27e69d32ac9dd08f7f53a6060de8eb97f2df7f7fa35b14bd2281d3eb6521f"
     }
    ]
   }
