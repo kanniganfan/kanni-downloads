@@ -1,47 +1,48 @@
 {
  "ok": true,
- "version": "0.9.243",
+ "version": "0.9.244",
  "channel": "stable",
- "date": "2026-12-31 01:18",
- "notes": "0.9.243：修复商店卡片错位（全局 .card + .card 上边距使第一张之后下沉）；商店逐条热刷新——新增单条目接口 /api/app/store/item，逐条签名对比仅更新有变化的模组（打开详情/编辑/发布/加购/举报/删除/30 秒静默轮询都不再整表重载）；站点管理「文件审核」并入「商店管理」。",
+ "date": "2026-12-31 01:41",
+ "notes": "0.9.244：商店缩略图与简介图片懒加载；受限可见模组在卡片显示「可见性：xxx」标签；模组移除「激活码可见」及激活码可见模组功能；下架——发布者可下架自己的模组（无需理由），特级/标准管理、插件审核可下架任何模组（必须填写理由并通知发布者）。",
  "changes": [
-  "修复商店卡片错位：商店网格内清除全局 .card + .card 的 14px 上边距，卡片内容纵向 flex 撑满、底部操作栏对齐，同一行卡片顶边与底栏齐平。",
-  "商店逐条热刷新：新增 /api/app/store/item；hotApplyList 逐条对比签名，未变化的模组保留原对象引用不重渲染，仅变化的模组原地更新；打开详情、编辑保存、新发布、加购（热度）、举报、申请审查、删除都只更新对应模组；商店页每 30 秒静默热刷新（仅可见时），手动刷新也只更新变化条目。",
-  "站点管理「文件审核」并入「商店管理」：PAK 文件审核（被举报/暂停下载、上传人数、举报人与原因、通过放行/维持限制）作为商店管理内区块；顶部待处理「文件审核 N」跳转商店管理；移除独立页签与分区入口。"
+  "商店图片懒加载：卡片封面使用 <img loading=\"lazy\" decoding=\"async\">，卡片描述内图片自动注入 lazy 属性，卡片启用 content-visibility:auto，减少首屏图片请求与滚动卡顿。",
+  "受限可见模组（登录用户/战队成员/队长·审核/管理员）在商店卡片徽章行显示「可见性：xxx」，仅能看到该模组的用户可见此标识。",
+  "移除模组「激活码可见」：可见性选项去掉「激活码可见」（历史数据自动改为公开）；激活码不再携带或解锁可见模组（新建/编辑弹窗、激活码列表移除相关 UI，兑换仅授予职位）。",
+  "下架：新增 /api/app/store/unlist。发布者可在「我的 → 我发布的插件」下架自己的 PAK/Lua（无需理由）；特级/标准管理、插件审核可下架任何模组但必须填写理由，下架后写入审核备注并站内通知发布者；普通审核员与其他成员不能下架他人模组。"
  ],
- "file": "KANNI-Plan-Setup-0.9.243.exe",
- "sha256": "4c8b0af4efc32887b81d3c79077da024065693d25b9cf546e0c2bbc40f95effb",
- "size": 122137359,
- "published_at": 1798651132,
- "setup_file": "KANNI-Plan-Setup-0.9.243.exe",
- "setup_sha256": "4c8b0af4efc32887b81d3c79077da024065693d25b9cf546e0c2bbc40f95effb",
- "setup_size": 122137359,
+ "file": "KANNI-Plan-Setup-0.9.244.exe",
+ "sha256": "f59e805d0cbabd61e6fb3a5b610a6c5f950e9defed287868d1a31cf7cba9a04d",
+ "size": 122137007,
+ "published_at": 1798652472,
+ "setup_file": "KANNI-Plan-Setup-0.9.244.exe",
+ "setup_sha256": "f59e805d0cbabd61e6fb3a5b610a6c5f950e9defed287868d1a31cf7cba9a04d",
+ "setup_size": 122137007,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.243/KANNI-Plan-Setup-0.9.243.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.244/KANNI-Plan-Setup-0.9.244.exe.part1",
      "size": 60000000,
-     "sha256": "63c6f0fabe1e1a19248f3ad7c17e36fb36229dcacc39c5e29fea2e15eafe652a"
+     "sha256": "62735b505a06d38ff18544c0e2a16f7e54b2f4d518fa83b94649050706565eec"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.243/KANNI-Plan-Setup-0.9.243.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.244/KANNI-Plan-Setup-0.9.244.exe.part2",
      "size": 60000000,
-     "sha256": "e80df1eb80242719081a9eeebf103586552843d492f576d1a1969c644580d402"
+     "sha256": "46f22a0136073ad57fb9f5e6da4edcba544e882cddcb94ce2457d30c57102a53"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.243/KANNI-Plan-Setup-0.9.243.exe.part3",
-     "size": 2137359,
-     "sha256": "843177d63888fe0683eafe2a4a767d21bc8ed69fcb58a50ec76ab79e03ecefd5"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.244/KANNI-Plan-Setup-0.9.244.exe.part3",
+     "size": 2137007,
+     "sha256": "305d9a4941966e55bf0d0dd0274ffd1b06b4f776936ce413484e205c47b8f953"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.243/KANNI-Plan-Setup-0.9.243.exe",
-     "size": 122137359,
-     "sha256": "4c8b0af4efc32887b81d3c79077da024065693d25b9cf546e0c2bbc40f95effb"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.244/KANNI-Plan-Setup-0.9.244.exe",
+     "size": 122137007,
+     "sha256": "f59e805d0cbabd61e6fb3a5b610a6c5f950e9defed287868d1a31cf7cba9a04d"
     }
    ]
   }
