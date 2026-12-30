@@ -1,47 +1,45 @@
 {
  "ok": true,
- "version": "0.9.238",
+ "version": "0.9.239",
  "channel": "stable",
- "date": "2026-12-30 18:56",
- "notes": "0.9.238：站点管理「商店管理」UI 重做——卡片列表（封面、官方认证徽章、类型、状态标签、元信息、可见性胶囊、举报警示、备注）、状态筛选芯片与数量、搜索/类型筛选、主操作按钮 + 「更多」下拉（下架/屏蔽/设为或取消官方/删除），窄屏自适应，不再有横向滚动与操作列裁切；PAK 与 Lua 均支持官方认证（设为官方同时审核通过），商店卡片与详情显示金色官方认证徽章。",
+ "date": "2026-12-30 19:49",
+ "notes": "0.9.239：站点管理「商店管理」卡片紧凑化——列表改为多列自适应网格（每列最小 316px，宽屏一屏 3 列以上），单卡收紧为小封面 + 标题/标签 + 元信息 + 可见性/举报 + 操作栏，字体、间距、标签和按钮整体压缩，一屏显示更多模组；窄屏自动单列。",
  "changes": [
-  "站点管理 · 商店管理：表格改为卡片列表，修复操作列被裁切与无横向滚动条问题；每条显示封面缩略图、标题、官方认证徽章、类型（PAK 包 / 官方 PAK / 官方 Lua / 玩家 Lua）、状态标签（已发布/已下架/审核通过/未验证/已申请审查/已屏蔽/已合并）、元信息（名称/上传者/更新时间/大小/文件数/版本）、可见性胶囊、举报档位警示与备注；顶部为搜索、类型筛选（全部类型 / PAK 包 / Lua 插件 / 官方认证 / 玩家 Lua）与状态芯片（全部 / 待审查 / 已上架 / 已下架 / 已屏蔽 / 官方认证）；操作为「同意 / 否决 / 重新上架 / 可见性」按钮与「更多」菜单（下架、屏蔽/取消屏蔽、设为官方/取消官方、删除）。",
-  "官方认证覆盖 PAK 与 Lua：store_releases 新增 official 列；「设为官方」同时标记审核通过，「取消官方」同时取消认证（Lua 以 source=official 表示）；商店卡片、详情弹窗与管理列表展示金色「官方认证」徽章与「官方 PAK」类型；商店镜像目录 releases 条目带 official 字段。",
-  "服务端兼容：已有数据库自动新增 official 列；旧版 Lua 可见性与白名单保持不变。"
+  "站点管理 · 商店管理卡片紧凑化：多列自适应网格（宽屏一屏 3 列以上，窄屏单列），单卡小封面 44×34、标题 13px、标签 18px 高、元信息与可见性/举报行 11px、操作按钮 24px 高并统一收进卡片底部操作栏；一屏可显示更多模组。"
  ],
- "file": "KANNI-Plan-Setup-0.9.238.exe",
- "sha256": "7e931f833df9c57511fddaba84b52e8e5267e49c1df169f089315fba67ee95cd",
- "size": 122129879,
- "published_at": 1798628194,
- "setup_file": "KANNI-Plan-Setup-0.9.238.exe",
- "setup_sha256": "7e931f833df9c57511fddaba84b52e8e5267e49c1df169f089315fba67ee95cd",
- "setup_size": 122129879,
+ "file": "KANNI-Plan-Setup-0.9.239.exe",
+ "sha256": "1dc6dca3c69976d0f5f73a90d491dee9e047effb238831e3a562d366a00b065a",
+ "size": 122129948,
+ "published_at": 1798631359,
+ "setup_file": "KANNI-Plan-Setup-0.9.239.exe",
+ "setup_sha256": "1dc6dca3c69976d0f5f73a90d491dee9e047effb238831e3a562d366a00b065a",
+ "setup_size": 122129948,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.238/KANNI-Plan-Setup-0.9.238.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe.part1",
      "size": 60000000,
-     "sha256": "45a50c16d032538ed22d07cdf18e2d61fe3b9b035a616f4dd1928bc7af66ab33"
+     "sha256": "5bf53b3cbffa6e34a2638503398490c76fabd97ac8f888fc5410739b043268ed"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.238/KANNI-Plan-Setup-0.9.238.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe.part2",
      "size": 60000000,
-     "sha256": "00be2f00bf9ca11a470adedd1bc2d4bf364cd91f5d40ccfd9fb85a9b3e15b883"
+     "sha256": "ea36268cdd3129745b3fd2c990ce8afd3046d9008f36f9c75bb3d451ae7515d7"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.238/KANNI-Plan-Setup-0.9.238.exe.part3",
-     "size": 2129879,
-     "sha256": "f5236b240194de0cd362945fdb05fe069c8ec7ec46a81779b1bc9e33207bee55"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe.part3",
+     "size": 2129948,
+     "sha256": "3f063627a2b37d77ef548b6cb9e4cfd169982fdc49fb1e4257333728e0d64fd0"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.238/KANNI-Plan-Setup-0.9.238.exe",
-     "size": 122129879,
-     "sha256": "7e931f833df9c57511fddaba84b52e8e5267e49c1df169f089315fba67ee95cd"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.239/KANNI-Plan-Setup-0.9.239.exe",
+     "size": 122129948,
+     "sha256": "1dc6dca3c69976d0f5f73a90d491dee9e047effb238831e3a562d366a00b065a"
     }
    ]
   }
