@@ -1,47 +1,47 @@
 {
  "ok": true,
- "version": "0.9.248",
+ "version": "0.9.249",
  "channel": "stable",
- "date": "2026-12-31 04:35",
- "notes": "0.9.248：首页背景自定义预览位改为剪裁选框（预览完整显示素材不裁切不拉伸；拖动/缩放选框选择首页显示的背景内容；首页只显示选框内区域并按原比例完整显示，不拉伸、不二次裁切）；首页背景热加载改为每 5 秒轮询，保存后自动更新更快。",
+ "date": "2026-12-31 04:53",
+ "notes": "0.9.249：已上传音频进入音频库（站点管理 → 首页背景 → 自配背景音频下拉选择复用，无需再次上传）；首页背景素材边缘镜像（上传同步推 Gitee/GitHub 镜像 + 服务器保留，首页加载镜像优先、服务器垫底、失败自动回退、5 秒热加载切换；历史素材启动时自动补推）。",
  "changes": [
-  "自定义预览位改为剪裁选框：站点管理预览完整显示素材（按原始宽高比，不裁切、不拉伸）；拖动/缩放选框或用数值设置 X/Y/宽/高 %，从完整素材中选择首页要显示的背景内容。",
-  "首页按选框显示：只显示选框内区域，并按原比例缩放后完整显示在背景区域（不拉伸、不二次裁切；比例不一致时用面板底色留边居中）。",
-  "首页背景热加载改为每 5 秒静默轮询（叠加窗口聚焦、切回首页、页面可见时刷新），站点管理保存后首页更快自动更新。"
+  "已上传音频进入音频库：站点管理 → 首页背景 → 自配背景音频新增「已上传音频库」下拉（按时间倒序列出曾上传的全部音频），选一次即可反复用于任意背景，无需再次上传；上传成功后自动加入音频库并选中。",
+  "首页背景素材边缘镜像：上传的图片 / GIF / 视频 / 音频保存到服务器的同时异步推送到 Gitee / GitHub 镜像仓（home-bg/<文件名>）；公开接口返回 urls / audioUrls（Gitee 镜像 → GitHub 镜像 → 服务器 /home-bg/... 垫底）。",
+  "首页反向优先加载 + 自动回退：图片 / 视频 / 背景音频优先从镜像加载，失败自动切换下一个源；5 秒轮询拿到新镜像地址后自动热加载切换，无需重启。"
  ],
- "file": "KANNI-Plan-Setup-0.9.248.exe",
- "sha256": "f3346a3f6ef03ad7d8df89bde3cf35cee6463305cdf2a8547d23e2423c20bfc1",
- "size": 122150459,
- "published_at": 1798662940,
- "setup_file": "KANNI-Plan-Setup-0.9.248.exe",
- "setup_sha256": "f3346a3f6ef03ad7d8df89bde3cf35cee6463305cdf2a8547d23e2423c20bfc1",
- "setup_size": 122150459,
+ "file": "KANNI-Plan-Setup-0.9.249.exe",
+ "sha256": "1548cb3e1ed29a9cbe5af5ded42121e88e8de89c91d8b26b340f6474e3712606",
+ "size": 122150456,
+ "published_at": 1798664002,
+ "setup_file": "KANNI-Plan-Setup-0.9.249.exe",
+ "setup_sha256": "1548cb3e1ed29a9cbe5af5ded42121e88e8de89c91d8b26b340f6474e3712606",
+ "setup_size": 122150456,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.249/KANNI-Plan-Setup-0.9.249.exe.part1",
      "size": 60000000,
-     "sha256": "b5caa9af02769aeb11bbb131de09d5358d5568cbacc1b6c3da0432eade75fab1"
+     "sha256": "2c2df2904905b54fd16152bf6c208dfe08f31e9813e08274c951d54d2274817d"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.249/KANNI-Plan-Setup-0.9.249.exe.part2",
      "size": 60000000,
-     "sha256": "b6e51657a78c996f7d4a648eec666ba0d408eed9550b3254870b6b3a3eec3584"
+     "sha256": "2d6a58f9ade3804c31a4bed494c4f5d449524111a9e3dbc444e7197b64cad152"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe.part3",
-     "size": 2150459,
-     "sha256": "d5c8f936febf047b5bcfbbfbd5ee84886faff1291ddfb14cc9634263b4965bc8"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.249/KANNI-Plan-Setup-0.9.249.exe.part3",
+     "size": 2150456,
+     "sha256": "42f8a4468ba87d1952c7a4b4f92c949ab77e4e4dc32733daaa4b8c72e34d1b33"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.248/KANNI-Plan-Setup-0.9.248.exe",
-     "size": 122150459,
-     "sha256": "f3346a3f6ef03ad7d8df89bde3cf35cee6463305cdf2a8547d23e2423c20bfc1"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.249/KANNI-Plan-Setup-0.9.249.exe",
+     "size": 122150456,
+     "sha256": "1548cb3e1ed29a9cbe5af5ded42121e88e8de89c91d8b26b340f6474e3712606"
     }
    ]
   }
