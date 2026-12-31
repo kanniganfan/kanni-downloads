@@ -1,48 +1,46 @@
 {
  "ok": true,
- "version": "0.9.252",
+ "version": "0.9.253",
  "channel": "stable",
- "date": "2026-12-31 07:08",
- "notes": "0.9.252：通知中心分为 系统通知/官方公告 两个界面；公告支持图文富文本（富文本编辑+图片上传+白名单过滤），默认折叠、重要略展开、点击看完整图文；级别处理：重要进入软件弹窗、提醒闪烁、普通红点、置顶置顶，取消成功级别；更新安装流程加固。",
+ "date": "2026-12-31 15:55",
+ "notes": "0.9.253：公告点击后弹出独立「公告详情」弹窗显示完整图文/富文本内容（通知中心公告列表与首页官方公告统一），列表内固定折叠预览（重要级别略展开），点击即标记已读。",
  "changes": [
-  "通知中心分为两个界面：铃铛弹窗顶部「系统通知 / 官方公告」切换（各带未读角标）。",
-  "公告支持图文富文本：站点管理公告编辑器支持加粗/斜体/下划线/标题/列表/链接/上传图片（≤8MB，白名单过滤防脚本注入）；摘要用于折叠预览，点击公告展开完整图文。",
-  "公告级别处理：重要 (danger) 进入软件后自动弹出详细图文公告（确认后不再重复）；提醒 (warning) 在公告列表中闪烁；普通 (info) 仅红点提醒；置顶 (pinned) 在公告列表置顶；取消「成功」级别。",
-  "更新安装流程加固：修复 0.9.250 更新时提示「更新安装程序未能就绪」的问题（Get-Process 轮询等待旧进程退出、.NET 写就绪标记、助手存活超 5 秒即视为已唤醒后再退出）。"
+  "公告详情独立弹窗：通知中心「公告」列表与首页「官方公告」中，任何公告点击后都弹出独立的「公告详情」弹窗显示完整图文/富文本内容（标题 + 置顶/级别标签 + 时间 + 富文本正文或纯文本，图片自适应）；列表内固定折叠预览（重要级别略展开 4 行），不再在列表内展开长内容。",
+  "首页点击公告：打开通知中心「公告」页签后自动弹出该公告的详情弹窗；点击列表项即标记已读（红点消失）。"
  ],
- "file": "KANNI-Plan-Setup-0.9.252.exe",
- "sha256": "c11629741ab9a115d355fc77de1784484f025bf7141fd69bd2767aab15b47da3",
- "size": 122160295,
- "published_at": 1798672136,
- "setup_file": "KANNI-Plan-Setup-0.9.252.exe",
- "setup_sha256": "c11629741ab9a115d355fc77de1784484f025bf7141fd69bd2767aab15b47da3",
- "setup_size": 122160295,
+ "file": "KANNI-Plan-Setup-0.9.253.exe",
+ "sha256": "aa16c38a5c0df2b0b43dc68cfad66ede89116935b314dffc78378423a4ec6edb",
+ "size": 122160603,
+ "published_at": 1798703723,
+ "setup_file": "KANNI-Plan-Setup-0.9.253.exe",
+ "setup_sha256": "aa16c38a5c0df2b0b43dc68cfad66ede89116935b314dffc78378423a4ec6edb",
+ "setup_size": 122160603,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.252/KANNI-Plan-Setup-0.9.252.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.253/KANNI-Plan-Setup-0.9.253.exe.part1",
      "size": 60000000,
-     "sha256": "0a2053e26ed0c1f4df26ca983caf416f47855274f149baee09c0ff113e238b7d"
+     "sha256": "3738192f1973c399ac71ea8d6f515a53d6d57535e0228dd68add3d7526400a17"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.252/KANNI-Plan-Setup-0.9.252.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.253/KANNI-Plan-Setup-0.9.253.exe.part2",
      "size": 60000000,
-     "sha256": "204aa1747696bb7a2f2caac309cda2e8a88d18453146cf00cc091f7f935c0fc9"
+     "sha256": "6a8d8b7e1f1673ed5f421b3a11fb164a8fcdfd175d652ac2f73fd19ef8464ba6"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.252/KANNI-Plan-Setup-0.9.252.exe.part3",
-     "size": 2160295,
-     "sha256": "ea8360b5f7f2e6f253543244fbe65627b999825df066d56175ef9bc88a397bbf"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.253/KANNI-Plan-Setup-0.9.253.exe.part3",
+     "size": 2160603,
+     "sha256": "83b01a176ced3b4c36a6009722985fe1a59947084af60a2711f786ff281456f6"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.252/KANNI-Plan-Setup-0.9.252.exe",
-     "size": 122160295,
-     "sha256": "c11629741ab9a115d355fc77de1784484f025bf7141fd69bd2767aab15b47da3"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.253/KANNI-Plan-Setup-0.9.253.exe",
+     "size": 122160603,
+     "sha256": "aa16c38a5c0df2b0b43dc68cfad66ede89116935b314dffc78378423a4ec6edb"
     }
    ]
   }
