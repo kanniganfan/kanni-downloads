@@ -1,23 +1,33 @@
 {
  "variant": "admin",
- "version": "0.2.8",
- "sha256": "f5b6b3c94f9fbb4d6644d617a4b3363bb93fa836635d10e933bb9fc99033a761",
- "size": 3977728,
+ "version": "0.3.0",
+ "sha256": "a23e80fd62ecfe53393ff8671f91d03b2549776e7b5645f123af16bfe13f9ce7",
+ "size": 3938304,
  "package": {
   "name": "KModHook-cloud.zip",
-  "size": 27551403,
-  "sha256": "3d6030e29034f687d64044b7ae7d6558c4c9291bbd28ee6b2387ae9d785d705e",
-  "version": "0.2.8",
+  "size": 27512976,
+  "sha256": "b97f2c17d7990abcf4728a071259f15f0f9146f9652cac3c6e9bcc82c81f2234",
+  "version": "0.3.0",
+  "mirrors": [
+   {
+    "name": "gitee",
+    "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/dll-0.3.0/KModHook-cloud.zip"
+   },
+   {
+    "name": "github",
+    "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/dll-0.3.0/KModHook-cloud.zip"
+   }
+  ],
   "files": [
    {
     "name": "KModHook.dll",
-    "size": 3977728,
-    "sha256": "f5b6b3c94f9fbb4d6644d617a4b3363bb93fa836635d10e933bb9fc99033a761"
+    "size": 3938304,
+    "sha256": "a23e80fd62ecfe53393ff8671f91d03b2549776e7b5645f123af16bfe13f9ce7"
    },
    {
     "name": "KModHook_member.dll",
-    "size": 1658368,
-    "sha256": "483e7a9a6107d4b263a8750ea733eb26a1edec89c12d6ebb3e70382579ff2fe6"
+    "size": 1619456,
+    "sha256": "1080117947df347df4b37270c1762bd54b7ffb91da2a234be7fbf9f8cb061309"
    },
    {
     "name": "KModInjector.exe",
@@ -58,16 +68,6 @@
     "name": "kanni_ui5.html",
     "size": 32024,
     "sha256": "ea2ac994b5854efa1a6692638c6c17acacf9f8b11b2d8a68d0e2b9850c29b153"
-   }
-  ],
-  "mirrors": [
-   {
-    "name": "gitee",
-    "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/dll-0.2.8/KModHook-cloud.zip"
-   },
-   {
-    "name": "github",
-    "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/dll-0.2.8/KModHook-cloud.zip"
    }
   ]
  }
