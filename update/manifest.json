@@ -1,46 +1,46 @@
 {
  "ok": true,
- "version": "0.9.254",
+ "version": "0.9.255",
  "channel": "stable",
- "date": "2026-12-31 16:25",
- "notes": "0.9.254：修复自动更新「更新安装程序未能就绪」（改用 wscript.exe + VBS 隐藏启动 PowerShell 更新助手，独立存活且就绪后再退出软件）；公告详情 / 重要公告弹窗改为屏幕正中显示。若当前为 0.9.250~0.9.253，请手动运行一次本安装包以获得修复后的更新流程。",
+ "date": "2026-12-31 18:46",
+ "notes": "0.9.255：商店发布直接上传 PAK（无需先在 PAK 管理上传）；站点管理角色授权卡片化（用户列表点击身份行内展开授权卡片面板 + 角色授权页签卡片式）。",
  "changes": [
-  "修复更新提示「更新安装程序未能就绪，已取消退出」（0.9.250 / 0.9.252 / 0.9.253 均存在，旧版自动更新也受影响的根因）：Node/Electron 以 detached:true 启动 powershell.exe -File 时 PowerShell 会立即退出且不执行脚本。现改用 wscript.exe + 纯 ASCII .vbs 启动器隐藏启动 PowerShell 更新助手（通过 WScript.ScriptFullName 推导脚本路径，兼容中文/空格 userData 路径），父进程退出后助手继续存活；就绪标记出现后再退出本软件，助手随后静默安装并重启新版本；若软件仍在运行则助手直接清理退出不强行安装。",
-  "公告详情弹窗与重要公告弹窗改为屏幕正中显示（水平垂直居中，最大高度 90vh，内容过长时内部滚动）。"
+  "商店发布直接上传 PAK：发布 / 编辑弹窗新增「直接上传 PAK（无需先到 PAK 管理）」，选择本地 .pak（可多选）→ 主进程计算 SHA-256 → 分片上传 → 自动加入发布文件列表并可直接发布；原「选择已上传的 PAK」下拉保留。",
+  "站点管理角色授权卡片化：用户列表点击「身份」在行内展开角色授权卡片面板（当前职位卡片含范围/到期/权限/撤销 + 可授予职位卡片点选 + 范围/时长/原因 + 授予），再次点击收起；「角色授权」页签同样改为卡片式。"
  ],
- "file": "KANNI-Plan-Setup-0.9.254.exe",
- "sha256": "73c19798212ff939b62a77a4cb1254d4766333f9ec6f941269e8f3268c9911b4",
- "size": 122161610,
- "published_at": 1798705547,
- "setup_file": "KANNI-Plan-Setup-0.9.254.exe",
- "setup_sha256": "73c19798212ff939b62a77a4cb1254d4766333f9ec6f941269e8f3268c9911b4",
- "setup_size": 122161610,
+ "file": "KANNI-Plan-Setup-0.9.255.exe",
+ "sha256": "873165d813b7a361006ac6763ce5a463cce1a73652de796f77c9a26c031e70f3",
+ "size": 122163526,
+ "published_at": 1798714004,
+ "setup_file": "KANNI-Plan-Setup-0.9.255.exe",
+ "setup_sha256": "873165d813b7a361006ac6763ce5a463cce1a73652de796f77c9a26c031e70f3",
+ "setup_size": 122163526,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.254/KANNI-Plan-Setup-0.9.254.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.255/KANNI-Plan-Setup-0.9.255.exe.part1",
      "size": 60000000,
-     "sha256": "29eb48612d944171d795dd1e3fa6fa4aa3334f7b8aaae0692b74c73f585818ae"
+     "sha256": "8cf69de8c38702a994c8a5a1f28d67a73b4452ccee479c69e1cb7376d30a7e52"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.254/KANNI-Plan-Setup-0.9.254.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.255/KANNI-Plan-Setup-0.9.255.exe.part2",
      "size": 60000000,
-     "sha256": "9044f54cace277654034d5689df29d29c3d1ffb4f982b7f4298f3f340139e27a"
+     "sha256": "a3802d8118cd5df5850b35819b31454a709706c1580e32e0c42918df1c915251"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.254/KANNI-Plan-Setup-0.9.254.exe.part3",
-     "size": 2161610,
-     "sha256": "cbb478fd9b48dc7964b2c1e08dd377120ba7d4c7aaa1c4072f3c9d562b7ade2f"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.255/KANNI-Plan-Setup-0.9.255.exe.part3",
+     "size": 2163526,
+     "sha256": "e6c249848ceca72b3637103e4171ec6bac8ca311cf3708d7c39047f676f1f506"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.254/KANNI-Plan-Setup-0.9.254.exe",
-     "size": 122161610,
-     "sha256": "73c19798212ff939b62a77a4cb1254d4766333f9ec6f941269e8f3268c9911b4"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.255/KANNI-Plan-Setup-0.9.255.exe",
+     "size": 122163526,
+     "sha256": "873165d813b7a361006ac6763ce5a463cce1a73652de796f77c9a26c031e70f3"
     }
    ]
   }
