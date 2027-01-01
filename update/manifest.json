@@ -1,46 +1,49 @@
 {
  "ok": true,
- "version": "0.9.261",
+ "version": "0.9.262",
  "channel": "stable",
- "date": "2027-01-01 23:23",
- "notes": "0.9.261：修复音频库/音乐试听（本机反代 /home-bg 优先、镜像兜底、单源失败不误弹提示）；音频库支持重命名（只能改文件名、不能修改后缀；同步更新引用并重推镜像）。",
+ "date": "2027-01-02 07:01",
+ "notes": "0.9.262：网络加速第一版 —— Ed25519 签名节点清单、客户端并行探测选路（1.8 秒预算、24h 最优线路缓存、502/504 熔断切换、写请求不换路）、下载节点与实测测速排序、P2P 5 秒回退。未配置节点时行为与 0.9.261 一致。",
  "changes": [
-  "修复音频库 / 音乐轮播点击试听提示「无法试听该音频」：Electron 里 Gitee raw 音频直链常被加载失败（媒体错误 4），试听与首页音乐候选源改为「本机反代 /home-bg/… 优先 → 镜像绝对链接兜底」，单个源失败自动换下一个候选、全部失败才提示，不再误弹失败；音乐轮播交叉淡入的下一首预加载同样按此顺序取源。",
-  "音频库新增「重命名」：可把音频改成中文 / 空格等友好文件名，但只能改文件名、不能修改文件后缀；改名后服务端同步更新音乐轮播与背景的音频引用并重新推送镜像，仍可正常试听、加入音乐列表与删除。"
+  "网络加速第一版：服务端新增 Ed25519 签名节点清单（API 节点 + 下载节点；GET /api/app/network/accel 公开只读，POST /api/admin/network/accel/get|save|publish 特级管理及以上；发布后异步推送 Gitee / GitHub 镜像 network/accel.json）",
+  "客户端选路：内置公钥验签，清单来源 CF 端点 → Gitee / GitHub 镜像，本机缓存并防回滚、过期不用；自动 / 国内模式按「清单 API 节点（weight 降序）→ 国内直连源站 8443 → plan.rmsp.online」组成路线链，并行探测 /healthz（1.8 秒预算）取最快，按当前网络指纹缓存最优线路 24 小时；连接失败 / 超时 / TLS 失败 / HTTP 502/504 熔断 10 分钟并切换下一条；写请求永不换路；国外模式不变",
+  "下载加速：国内 / 自动模式把签名清单里的下载节点（CDN / 对象存储 base，按 pak / update / dll 分类）排在 direct 之前；多源分片下载先并行小范围测速（≤256KB），按实测速度排序，最快源作为轮换起点（更新包、PAK 回退、DLL 云包均启用）",
+  "P2P 回退：首包等待（含 STUN）由 10 秒改为 5 秒，连接后 5 秒无数据即放弃，回落 HTTP 下载",
+  "未配置节点 / 清单时行为与 0.9.261 一致（直连源站 → 站点域名）"
  ],
- "file": "KANNI-Plan-Setup-0.9.261.exe",
- "sha256": "c68d78efc82a858de193a651eefea8b1ae02794e3ea0899286c4da506ad56455",
- "size": 122228459,
- "published_at": 1798816989,
- "setup_file": "KANNI-Plan-Setup-0.9.261.exe",
- "setup_sha256": "c68d78efc82a858de193a651eefea8b1ae02794e3ea0899286c4da506ad56455",
- "setup_size": 122228459,
+ "file": "KANNI-Plan-Setup-0.9.262.exe",
+ "sha256": "d1ad0bc30d2913833f5200324a6fa04e7d51668d4d65cde66107f8f5ac7fdeab",
+ "size": 122233169,
+ "published_at": 1798844511,
+ "setup_file": "KANNI-Plan-Setup-0.9.262.exe",
+ "setup_sha256": "d1ad0bc30d2913833f5200324a6fa04e7d51668d4d65cde66107f8f5ac7fdeab",
+ "setup_size": 122233169,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe.part1",
      "size": 60000000,
-     "sha256": "6e13e063c5f34f764e6d1f1c6ca5aa30dc0636dea3158547d84a8b93dd1d55aa"
+     "sha256": "a6647c5ba50aec7f4a24b21be39f6ab8ea2c9c1ef15173005b8eb8e6a25b21a9"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe.part2",
      "size": 60000000,
-     "sha256": "d3b3a5df6476c565d1f2bb5501f7cc4e6a1c377cc7d31bf98ec70809f32047db"
+     "sha256": "9dbcadf2aa7629071c2a3ef0cb659566062850057dfd2eb214f16d8e11c54698"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe.part3",
-     "size": 2228459,
-     "sha256": "d6c8928c22c0bd709537cf5befcb544f0bd28ea15eac11daf94892f11e8dc031"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe.part3",
+     "size": 2233169,
+     "sha256": "190997cb1551c74978c57ebaa97a3c165e0c7b3ca2f1eaded1a1a1a7d02f86d2"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe",
-     "size": 122228459,
-     "sha256": "c68d78efc82a858de193a651eefea8b1ae02794e3ea0899286c4da506ad56455"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe",
+     "size": 122233169,
+     "sha256": "d1ad0bc30d2913833f5200324a6fa04e7d51668d4d65cde66107f8f5ac7fdeab"
     }
    ]
   }
