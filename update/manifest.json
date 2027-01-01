@@ -1,51 +1,47 @@
 {
  "ok": true,
- "version": "0.9.259",
+ "version": "0.9.260",
  "channel": "stable",
- "date": "2027-01-01 04:54",
- "notes": "0.9.259：反作弊上线：规则商店与规则编辑器、反作弊模式与一键配置（官方清单 / 软件防护）、合规申诉与审核、联机对局校验（DLL 0.3.0 云下发）。",
+ "date": "2027-01-01 21:08",
+ "notes": "0.9.260：反作弊规则编辑器完善（白名单/黑名单模式、导入文件、扫描已装模组、封面上传）；站点管理首页背景 UI 重做（自定义选框预览、独立音乐轮播与节奏点交叉淡入、图库/音频库、音频试听）。",
  "changes": [
-  "反作弊规则商店与规则编辑器：站点新增「反作弊」插件规则商店（规则 = 权限位 + PAK/Lua 白名单 + 必装/禁止清单 + 清单快照）；战队队长 / 标准管理及以上可发布，发布即上架；作者或特级管理及以上可更新，更新须由另一位特级管理及以上复审，驳回必填原因并通知作者；商店条目哈希变化时规则依赖自动跟随生成待审候选；首页「开始游戏」下方新增反作弊规则下拉与本机预检，站点管理新增「反作弊审核」页签。",
-  "反作弊模式与一键配置：首页新增全局「反作弊模式」开关；开启后每次启动游戏自动按所选规则执行——白名单（允许 / 必装）之外的已启用模组改后缀停用（.pak → .bak、.lua → .lua.bak、.zip → .zip.bak，停用清单记账可恢复），关闭后只恢复由反作弊停用的文件、不动玩家自己在 PAK 管理里停用的模组；支持必装模组补充下载；规则切换自动恢复 / 停用。",
-  "官方游戏清单与官方文件核对：服务端按游戏版本下发官方游戏清单（路径 + 大小 + SHA-256，多镜像兜底）；启动游戏前核对官方文件完整性，豁免正常游戏产生与本软件 DLL 的文件；站点管理新增「官方游戏清单」页签。",
-  "软件防护（多余文件 + 进程守护）：反作弊模式下启动前扫描游戏目录中非官方、非本软件的多余文件，弹窗列出「多余文件：xxx」，可「打开所在位置 / 我认为合规（填写原因并自动打包样本提交申诉）/ 暂时移除（停止游戏后自动恢复，含文件夹）/ 忽略并继续」；游戏运行中由进程守护检测非白名单注入模块与已知作弊工具进程并提示。",
-  "合规申诉与审核：玩家可对多余文件提交合规申诉（分片上传样本，单文件 1GB 以内，超限只上传哈希与元数据及玩家名）；插件发布者本人可初审通过并反馈上级管理，特级管理及以上审核通过后该哈希全局放行（可撤销），驳回须填写原因并告知申诉人；站点管理新增「合规申诉」页签。",
-  "联机对局校验 · 游戏内播报与踢出：房主开启规则后，对局中按冻结的规则清单裁决客机上报的已启用模组哈希——通过时游戏内播报「xxx 已通过【规则名】反作弊校验」；不合规时警告并倒计时（10–100 秒，默认 30 秒，剩余 10 秒再播报）后由房主 DLL 踢出并播报；客机未上报或扫描失败标为未验证、只提醒房主不自动踢；主机自身同样受检（规则可设房主 Lua 豁免，PAK 不豁免）；已确认违规不可撤销；首页显示对局校验状态。",
-  "反作弊 DLL 0.3.0（云端下发）：新增反作弊桥接，支持游戏内聊天播报（发送者「反作弊」）、房主踢人与退出本局回主菜单（不结束游戏进程）；DLL 0.3.0 经云端下发自动更新，无需重装软件；未开启反作弊模式时 DLL 不做任何反作弊动作。"
+  "反作弊规则编辑器：新增「规则模式」白名单 / 黑名单切换（白名单：只允许清单里的模组，其余算多余违规；黑名单：只禁止清单里的模组，其余放行，必装缺失仍违规）；规则编辑支持「导入文件…」直接选本地 pak / lua / zip 计算 SHA-256 加入清单，以及「扫描本机已安装」已启用的 PAK / Lua 模组并匹配商店条目，直接从已装模组设置 允许 / 必装 / 禁止；「从商店添加」改为关键词搜索（不再一次列出全部已发布条目）；封面支持直接上传图片（PNG / JPEG / WebP ≤ 5MB）并预览。",
+  "站点管理「首页背景」UI 重做：预览位置固定为自定义（默认右侧半屏），在完整素材上拖动 / 缩放选框设置首页展示区域；上传区、选框、待选区（多文件暂存后批量加入背景）重新制作，支持拖拽多文件上传；背景轮播与音乐轮播彻底隔离——新增独立音乐轮播（最多 30 首，可设标题 / 音量 / 播放时长 / 顺序与全局交叉淡入秒数），支持「节奏点交叉无缝衔接」（按 BPM 与首拍偏移对齐节拍点做等功率交叉淡入，管理页可一键「节奏检测」）；新增图库与音频库：列出全部已上传素材，点击音频可试听，除非手动删除否则始终保留素材；旧版每条背景的自配音频自动迁入音乐列表。",
+  "官方游戏清单已上线（Steam build 27084019，168 个官方文件 / 17 条豁免）：首页「官方文件核对」与「软件防护 · 多余文件扫描」无需额外配置即可生效，清单随商店镜像（Gitee / GitHub）自动下发。"
  ],
- "file": "KANNI-Plan-Setup-0.9.259.exe",
- "sha256": "d0dbecdcc2522384b2ee672264bc242e7c69b07d8cd4d36c658401d06bb5559d",
- "size": 122210329,
- "published_at": 1798750495,
- "setup_file": "KANNI-Plan-Setup-0.9.259.exe",
- "setup_sha256": "d0dbecdcc2522384b2ee672264bc242e7c69b07d8cd4d36c658401d06bb5559d",
- "setup_size": 122210329,
+ "file": "KANNI-Plan-Setup-0.9.260.exe",
+ "sha256": "ea95492626f7b07b168db003359d1ecbd4a34336c3ca649f6e6668a69702bdae",
+ "size": 122226895,
+ "published_at": 1798808881,
+ "setup_file": "KANNI-Plan-Setup-0.9.260.exe",
+ "setup_sha256": "ea95492626f7b07b168db003359d1ecbd4a34336c3ca649f6e6668a69702bdae",
+ "setup_size": 122226895,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.259/KANNI-Plan-Setup-0.9.259.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe.part1",
      "size": 60000000,
-     "sha256": "52311ad18995310270e2a0673fbcf56fb0b8eadb96b6b5a223909f956343edf8"
+     "sha256": "1b34e5cda45e6ee1bd98bc0261f474c12f1d3fd4001279a1c994f6adc373b47d"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.259/KANNI-Plan-Setup-0.9.259.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe.part2",
      "size": 60000000,
-     "sha256": "a91f1b3bc1e3f1296a791fa8d3e3b6abdfc3c849517f2f0f656613a1d29c9eb4"
+     "sha256": "0e3eba7c682bf74dde62b6cae5c00160d60bcbf583c2b2edb1ebf62693488cfe"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.259/KANNI-Plan-Setup-0.9.259.exe.part3",
-     "size": 2210329,
-     "sha256": "8491ddb1bef26adfc4c9bc8104dbe3a0fda74704bb9532188b5bb945ef766fec"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe.part3",
+     "size": 2226895,
+     "sha256": "a9ada14836427914df2ff9cf2f7233ce9412555700ff1ce107e571baacacdab6"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.259/KANNI-Plan-Setup-0.9.259.exe",
-     "size": 122210329,
-     "sha256": "d0dbecdcc2522384b2ee672264bc242e7c69b07d8cd4d36c658401d06bb5559d"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe",
+     "size": 122226895,
+     "sha256": "ea95492626f7b07b168db003359d1ecbd4a34336c3ca649f6e6668a69702bdae"
     }
    ]
   }
