@@ -1,47 +1,46 @@
 {
  "ok": true,
- "version": "0.9.260",
+ "version": "0.9.261",
  "channel": "stable",
- "date": "2027-01-01 21:08",
- "notes": "0.9.260：反作弊规则编辑器完善（白名单/黑名单模式、导入文件、扫描已装模组、封面上传）；站点管理首页背景 UI 重做（自定义选框预览、独立音乐轮播与节奏点交叉淡入、图库/音频库、音频试听）。",
+ "date": "2027-01-01 23:23",
+ "notes": "0.9.261：修复音频库/音乐试听（本机反代 /home-bg 优先、镜像兜底、单源失败不误弹提示）；音频库支持重命名（只能改文件名、不能修改后缀；同步更新引用并重推镜像）。",
  "changes": [
-  "反作弊规则编辑器：新增「规则模式」白名单 / 黑名单切换（白名单：只允许清单里的模组，其余算多余违规；黑名单：只禁止清单里的模组，其余放行，必装缺失仍违规）；规则编辑支持「导入文件…」直接选本地 pak / lua / zip 计算 SHA-256 加入清单，以及「扫描本机已安装」已启用的 PAK / Lua 模组并匹配商店条目，直接从已装模组设置 允许 / 必装 / 禁止；「从商店添加」改为关键词搜索（不再一次列出全部已发布条目）；封面支持直接上传图片（PNG / JPEG / WebP ≤ 5MB）并预览。",
-  "站点管理「首页背景」UI 重做：预览位置固定为自定义（默认右侧半屏），在完整素材上拖动 / 缩放选框设置首页展示区域；上传区、选框、待选区（多文件暂存后批量加入背景）重新制作，支持拖拽多文件上传；背景轮播与音乐轮播彻底隔离——新增独立音乐轮播（最多 30 首，可设标题 / 音量 / 播放时长 / 顺序与全局交叉淡入秒数），支持「节奏点交叉无缝衔接」（按 BPM 与首拍偏移对齐节拍点做等功率交叉淡入，管理页可一键「节奏检测」）；新增图库与音频库：列出全部已上传素材，点击音频可试听，除非手动删除否则始终保留素材；旧版每条背景的自配音频自动迁入音乐列表。",
-  "官方游戏清单已上线（Steam build 27084019，168 个官方文件 / 17 条豁免）：首页「官方文件核对」与「软件防护 · 多余文件扫描」无需额外配置即可生效，清单随商店镜像（Gitee / GitHub）自动下发。"
+  "修复音频库 / 音乐轮播点击试听提示「无法试听该音频」：Electron 里 Gitee raw 音频直链常被加载失败（媒体错误 4），试听与首页音乐候选源改为「本机反代 /home-bg/… 优先 → 镜像绝对链接兜底」，单个源失败自动换下一个候选、全部失败才提示，不再误弹失败；音乐轮播交叉淡入的下一首预加载同样按此顺序取源。",
+  "音频库新增「重命名」：可把音频改成中文 / 空格等友好文件名，但只能改文件名、不能修改文件后缀；改名后服务端同步更新音乐轮播与背景的音频引用并重新推送镜像，仍可正常试听、加入音乐列表与删除。"
  ],
- "file": "KANNI-Plan-Setup-0.9.260.exe",
- "sha256": "ea95492626f7b07b168db003359d1ecbd4a34336c3ca649f6e6668a69702bdae",
- "size": 122226895,
- "published_at": 1798808881,
- "setup_file": "KANNI-Plan-Setup-0.9.260.exe",
- "setup_sha256": "ea95492626f7b07b168db003359d1ecbd4a34336c3ca649f6e6668a69702bdae",
- "setup_size": 122226895,
+ "file": "KANNI-Plan-Setup-0.9.261.exe",
+ "sha256": "c68d78efc82a858de193a651eefea8b1ae02794e3ea0899286c4da506ad56455",
+ "size": 122228459,
+ "published_at": 1798816989,
+ "setup_file": "KANNI-Plan-Setup-0.9.261.exe",
+ "setup_sha256": "c68d78efc82a858de193a651eefea8b1ae02794e3ea0899286c4da506ad56455",
+ "setup_size": 122228459,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe.part1",
      "size": 60000000,
-     "sha256": "1b34e5cda45e6ee1bd98bc0261f474c12f1d3fd4001279a1c994f6adc373b47d"
+     "sha256": "6e13e063c5f34f764e6d1f1c6ca5aa30dc0636dea3158547d84a8b93dd1d55aa"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe.part2",
      "size": 60000000,
-     "sha256": "0e3eba7c682bf74dde62b6cae5c00160d60bcbf583c2b2edb1ebf62693488cfe"
+     "sha256": "d3b3a5df6476c565d1f2bb5501f7cc4e6a1c377cc7d31bf98ec70809f32047db"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe.part3",
-     "size": 2226895,
-     "sha256": "a9ada14836427914df2ff9cf2f7233ce9412555700ff1ce107e571baacacdab6"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe.part3",
+     "size": 2228459,
+     "sha256": "d6c8928c22c0bd709537cf5befcb544f0bd28ea15eac11daf94892f11e8dc031"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.260/KANNI-Plan-Setup-0.9.260.exe",
-     "size": 122226895,
-     "sha256": "ea95492626f7b07b168db003359d1ecbd4a34336c3ca649f6e6668a69702bdae"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.261/KANNI-Plan-Setup-0.9.261.exe",
+     "size": 122228459,
+     "sha256": "c68d78efc82a858de193a651eefea8b1ae02794e3ea0899286c4da506ad56455"
     }
    ]
   }
