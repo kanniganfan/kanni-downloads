@@ -1,50 +1,51 @@
 {
  "ok": true,
- "version": "0.9.263",
+ "version": "0.9.264",
  "channel": "stable",
- "date": "2027-01-02 19:40",
- "notes": "0.9.263：网络回归修复（内置 direct/site 路线不再熔断、多路线不原地重试，修复 0.9.262 界面慢/报错）；站点管理统计紧凑胶囊行、「角色授权」并入用户页签与居中管理弹窗（禁用/启用身份、改密码、强制下线、删除账号、封禁/解封）；用户列表 序号/呼号（别名）/创建/操作；个人设置新增别名；商店管理状态统一「已下架」。",
+ "date": "2027-01-02 20:23",
+ "notes": "0.9.264：网络提速 —— API 请求（含查询型 POST）复用 keep-alive 连接，直连源站单次握手指纹校验、启动预热连接池、旧连接同路线自动重试；启动热数据预加载后台化（启动画面最多 2.5 秒）；离开首页停止轮询；百科/商店/图鉴/Lua 规范镜像对冲、DLL 清单与更新检查对冲、下载探测并行；站点管理设置别名后显示为「别名（原名淡色）」。",
  "changes": [
-  "修复网络加速引起的异常慢与报错：内置直连路线（direct / site）不再因一次失败被熔断 10 分钟，只有签名清单下发的 API 节点参与探测与熔断；没有清单节点时固定「国内直连源站 → 站点域名」",
-  "修复请求在同一路线原地重试导致等待过长：多路线时遇到连接错误 / 超时 / TLS 失败 / HTTP 502、504 直接换下一条；写请求仍不换路线",
-  "站点管理：概览统计（账号 / 设备编号等）改为紧凑胶囊行；「角色授权」页签移除，身份授权、禁用身份 / 启用身份、改密码、强制下线、删除账号、封禁 / 解封并入「管理」居中弹窗",
-  "站点管理用户列表：序号、呼号（别名）、创建、操作（只有「管理」按钮）",
-  "个人设置新增别名（最多 20 字，留空清除），别名显示在站点管理用户列表与管理弹窗",
-  "商店管理：已下架条目状态统一显示「已下架」"
+  "网络提速：API 请求（含大量查询型 POST）复用 keep-alive 连接，TCP + TLS 握手从每请求一次降为每连接一次；直连源站改为单次握手「固定指纹 + SAN」校验，启动预热 4 条直连连接，旧连接被服务端关闭时同路线自动换新连接重试（仅 GET/HEAD）；写请求仍只在第一条路线、失败绝不自动重发",
+  "启动提速：热数据预加载改为后台进行，启动画面不再等 9 个网络请求（最多 2.5 秒，只等本地界面分包）；通知 / 公告启动重复请求去重",
+  "首页轮询：离开首页后停止轮询；背景轮询 5 秒 → 30 秒（保留事件 / 聚焦 / 可见性即时刷新）；设备状态刷新防重入",
+  "百科 / 商店 / 图鉴 / Lua 规范镜像改为「镜像对冲」：前一个 1.2 秒未回即并发下一个，任一成功即返回，最长 6 秒后回退服务器 API；百科武器分片最多 4 路并发；商店页镜像与服务器目录并行请求",
+  "P2P 信令直连源站改用指纹校验；DLL 清单直连与站点并行、全部失败才回退镜像；更新检查多源对冲；多源下载 HEAD 探测并行",
+  "站点管理：设置别名后显示为「别名（原名）」——别名正常加粗，括号内原名为淡色（用户列表与管理弹窗一致）；未设置别名时只显示原名",
+  "服务端：修复内置账号首次写入资料时漏写别名的问题"
  ],
- "file": "KANNI-Plan-Setup-0.9.263.exe",
- "sha256": "1325b037b2c8c20ed965994bebc5d5c36bb5b3660977b7cd228bdc10c8258dab",
- "size": 122234027,
- "published_at": 1798890006,
- "setup_file": "KANNI-Plan-Setup-0.9.263.exe",
- "setup_sha256": "1325b037b2c8c20ed965994bebc5d5c36bb5b3660977b7cd228bdc10c8258dab",
- "setup_size": 122234027,
+ "file": "KANNI-Plan-Setup-0.9.264.exe",
+ "sha256": "e0c170f696e827139c043d42d0d59c94dfe20d8884d1ca57f734d350b9d347b9",
+ "size": 122237332,
+ "published_at": 1798892605,
+ "setup_file": "KANNI-Plan-Setup-0.9.264.exe",
+ "setup_sha256": "e0c170f696e827139c043d42d0d59c94dfe20d8884d1ca57f734d350b9d347b9",
+ "setup_size": 122237332,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe.part1",
      "size": 60000000,
-     "sha256": "a8f6f847a657ed1a1c40e6b662c0165f1efcd6fcd69bbcdf88ae4601deabf479"
+     "sha256": "d954ba9708ed418490d6143f44ff841d04786c75eaa362a235e2c9f201cec698"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe.part2",
      "size": 60000000,
-     "sha256": "d3317a18e11d0913e4cf5c27e4c1423c42433161ce22cae21d5bfdc4dcda768c"
+     "sha256": "029a9af2effabe04449a0f8786c91c3dd95534c3e076321d6e18e1ce5fdf14fb"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe.part3",
-     "size": 2234027,
-     "sha256": "e9a9dad1e4769a8b11e5d231906561efa05419ad1d22cd8aca735f73beefcad5"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe.part3",
+     "size": 2237332,
+     "sha256": "f22ec7c29101fba07f10ea08f3412cd10b3f1f67aa47660b3557ca11b9f84aee"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe",
-     "size": 122234027,
-     "sha256": "1325b037b2c8c20ed965994bebc5d5c36bb5b3660977b7cd228bdc10c8258dab"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe",
+     "size": 122237332,
+     "sha256": "e0c170f696e827139c043d42d0d59c94dfe20d8884d1ca57f734d350b9d347b9"
     }
    ]
   }
