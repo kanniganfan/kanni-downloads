@@ -1,48 +1,50 @@
 {
  "ok": true,
- "version": "0.9.267",
+ "version": "0.9.268",
  "channel": "stable",
- "date": "2027-01-03 01:14",
- "notes": "0.9.267：平台化存储 —— 公开可见的商店 PAK / 官方 Lua / Lua 规范文档登记三平台账本并后台同步（Gitee/CNB/GitHub），签名清单只含公开可见条目（下架/屏蔽即时移出、重新公开自动恢复）；服务端同步提速（IPv4 直连 + keep-alive 复用 + 6 路并发）；客户端 DLL 云包、更新包与 Lua 优先走最近平台源。",
+ "date": "2027-01-03 02:55",
+ "notes": "0.9.268：首页背景加载提速 —— 图库图片生成 480px JPEG 缩略图并入平台账本，站点管理背景/图库/舞台改走平台存储区域源并逐级回退；同步队列按类型加权；旧镜像数据源的 GitHub 源在国内展开加速模板；反作弊规则封面走 cover_urls 平台源；站点管理新增「平台存储」状态页。",
  "changes": [
-  "平台化存储：公开可见的商店 PAK、官方 Lua 与 Lua 规范文档登记三平台账本并后台同步（Gitee / CNB / GitHub），签名清单只含公开可见条目，下架/屏蔽即时移出、重新公开自动恢复",
-  "服务端同步提速与可靠性：IPv4 直连短超时重连 + keep-alive 复用 + 6 路并发，GitHub 已存在视为成功、Gitee 附件名去重、孤儿任务自动回收",
-  "客户端：DLL 云包与更新包命中整包 SHA-256 时优先走最近平台源；Lua 数据镜像失败后回退平台 store-lua 源并校验 sha256",
-  "/dl/plugins、/dl/docs、/dl/paks 权限校验通过后可按配置 302 到最近平台（开关默认关）；新增 storage_migrate_db.py --scan/--status"
+  "首页背景加载提速：图库图片自动生成 480px JPEG 缩略图（/home-bg-thumb/，登记平台账本并同步三平台），站点管理列表 / 图库 / 预览舞台先加载缩略图、大图在缩略图垫底上淡入，视频仍为 metadata 预载",
+  "站点管理首页背景全部改走平台存储区域 URL（urls / thumbUrls 按 IP 最近平台排序），失败逐级回退到旧镜像与相对路由；服务端补齐部署 app_home.py（上传/改名/删除与账本同步、返回值带 urls/thumbUrls）",
+  "平台同步队列按类型加权：首页背景 / 公告图 / 头像等交互式小素材优先上传，新上传素材的跨平台副本更快补齐",
+  "旧镜像数据源 GitHub 加速：mirror.cjs 新增 routeCache/mirrorBases，百科 / 商店 / 反作弊清单 / Lua 规范 / 加速清单 / DLL 清单 / 更新清单与更新下载的 GitHub 源在国内区域展开服务器下发的加速模板（失败回退直连），更新下载镜像优先级改用统一 mirrorOrder",
+  "反作弊规则封面接入平台存储：规则列表 / 详情 / 待审队列返回 cover_urls（最近平台源），前端封面优先走平台 URL 并逐级回退",
+  "站点管理新增「平台存储」状态页（特级管理）：对象 / 位置 / 同步队列 / 按类型统计 / 最近失败明细 / worker 与 302 配置（GET /api/admin/storage/status）"
  ],
- "file": "KANNI-Plan-Setup-0.9.267.exe",
- "sha256": "b7fa080b660da6e8d199c3598691beb44d9a9f038c55859982804f6ce90ad318",
- "size": 122241460,
- "published_at": 1798910043,
- "setup_file": "KANNI-Plan-Setup-0.9.267.exe",
- "setup_sha256": "b7fa080b660da6e8d199c3598691beb44d9a9f038c55859982804f6ce90ad318",
- "setup_size": 122241460,
+ "file": "KANNI-Plan-Setup-0.9.268.exe",
+ "sha256": "6872a3354bad82037da164aae0d974bd462d7dd6021aa8c32e2dc4800de86ec9",
+ "size": 122246647,
+ "published_at": 1798916157,
+ "setup_file": "KANNI-Plan-Setup-0.9.268.exe",
+ "setup_sha256": "6872a3354bad82037da164aae0d974bd462d7dd6021aa8c32e2dc4800de86ec9",
+ "setup_size": 122246647,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe.part1",
      "size": 60000000,
-     "sha256": "ecde05b857faaa3497628fe4838cda4831a43933ae89d1f46226fefc38f7fe25"
+     "sha256": "3a05149de511b1c81e4ee53ef43ba112baa2fb2a68653c2acf7be250af7cfe56"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe.part2",
      "size": 60000000,
-     "sha256": "2e6699aa07342f3fac387cc3744c3a286533a6154018dff71d2996d5656cb0ed"
+     "sha256": "f9a0b14b16cf9a5d6968c214740bf20e0c7943eaa7f204b9df513244a80298e2"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe.part3",
-     "size": 2241460,
-     "sha256": "e59a2c749a9c557e1d52c295ec7736542bb29c7f80b7d59608c853fbd895ccb1"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe.part3",
+     "size": 2246647,
+     "sha256": "b2558327ab28cb4f6ebf1a581f1433f074588ec5ee359e1f600c03049b6b4095"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe",
-     "size": 122241460,
-     "sha256": "b7fa080b660da6e8d199c3598691beb44d9a9f038c55859982804f6ce90ad318"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe",
+     "size": 122246647,
+     "sha256": "6872a3354bad82037da164aae0d974bd462d7dd6021aa8c32e2dc4800de86ec9"
     }
    ]
   }
