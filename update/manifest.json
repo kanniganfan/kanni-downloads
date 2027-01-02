@@ -1,49 +1,50 @@
 {
  "ok": true,
- "version": "0.9.262",
+ "version": "0.9.263",
  "channel": "stable",
- "date": "2027-01-02 07:01",
- "notes": "0.9.262：网络加速第一版 —— Ed25519 签名节点清单、客户端并行探测选路（1.8 秒预算、24h 最优线路缓存、502/504 熔断切换、写请求不换路）、下载节点与实测测速排序、P2P 5 秒回退。未配置节点时行为与 0.9.261 一致。",
+ "date": "2027-01-02 19:40",
+ "notes": "0.9.263：网络回归修复（内置 direct/site 路线不再熔断、多路线不原地重试，修复 0.9.262 界面慢/报错）；站点管理统计紧凑胶囊行、「角色授权」并入用户页签与居中管理弹窗（禁用/启用身份、改密码、强制下线、删除账号、封禁/解封）；用户列表 序号/呼号（别名）/创建/操作；个人设置新增别名；商店管理状态统一「已下架」。",
  "changes": [
-  "网络加速第一版：服务端新增 Ed25519 签名节点清单（API 节点 + 下载节点；GET /api/app/network/accel 公开只读，POST /api/admin/network/accel/get|save|publish 特级管理及以上；发布后异步推送 Gitee / GitHub 镜像 network/accel.json）",
-  "客户端选路：内置公钥验签，清单来源 CF 端点 → Gitee / GitHub 镜像，本机缓存并防回滚、过期不用；自动 / 国内模式按「清单 API 节点（weight 降序）→ 国内直连源站 8443 → plan.rmsp.online」组成路线链，并行探测 /healthz（1.8 秒预算）取最快，按当前网络指纹缓存最优线路 24 小时；连接失败 / 超时 / TLS 失败 / HTTP 502/504 熔断 10 分钟并切换下一条；写请求永不换路；国外模式不变",
-  "下载加速：国内 / 自动模式把签名清单里的下载节点（CDN / 对象存储 base，按 pak / update / dll 分类）排在 direct 之前；多源分片下载先并行小范围测速（≤256KB），按实测速度排序，最快源作为轮换起点（更新包、PAK 回退、DLL 云包均启用）",
-  "P2P 回退：首包等待（含 STUN）由 10 秒改为 5 秒，连接后 5 秒无数据即放弃，回落 HTTP 下载",
-  "未配置节点 / 清单时行为与 0.9.261 一致（直连源站 → 站点域名）"
+  "修复网络加速引起的异常慢与报错：内置直连路线（direct / site）不再因一次失败被熔断 10 分钟，只有签名清单下发的 API 节点参与探测与熔断；没有清单节点时固定「国内直连源站 → 站点域名」",
+  "修复请求在同一路线原地重试导致等待过长：多路线时遇到连接错误 / 超时 / TLS 失败 / HTTP 502、504 直接换下一条；写请求仍不换路线",
+  "站点管理：概览统计（账号 / 设备编号等）改为紧凑胶囊行；「角色授权」页签移除，身份授权、禁用身份 / 启用身份、改密码、强制下线、删除账号、封禁 / 解封并入「管理」居中弹窗",
+  "站点管理用户列表：序号、呼号（别名）、创建、操作（只有「管理」按钮）",
+  "个人设置新增别名（最多 20 字，留空清除），别名显示在站点管理用户列表与管理弹窗",
+  "商店管理：已下架条目状态统一显示「已下架」"
  ],
- "file": "KANNI-Plan-Setup-0.9.262.exe",
- "sha256": "d1ad0bc30d2913833f5200324a6fa04e7d51668d4d65cde66107f8f5ac7fdeab",
- "size": 122233169,
- "published_at": 1798844511,
- "setup_file": "KANNI-Plan-Setup-0.9.262.exe",
- "setup_sha256": "d1ad0bc30d2913833f5200324a6fa04e7d51668d4d65cde66107f8f5ac7fdeab",
- "setup_size": 122233169,
+ "file": "KANNI-Plan-Setup-0.9.263.exe",
+ "sha256": "1325b037b2c8c20ed965994bebc5d5c36bb5b3660977b7cd228bdc10c8258dab",
+ "size": 122234027,
+ "published_at": 1798890006,
+ "setup_file": "KANNI-Plan-Setup-0.9.263.exe",
+ "setup_sha256": "1325b037b2c8c20ed965994bebc5d5c36bb5b3660977b7cd228bdc10c8258dab",
+ "setup_size": 122234027,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe.part1",
      "size": 60000000,
-     "sha256": "a6647c5ba50aec7f4a24b21be39f6ab8ea2c9c1ef15173005b8eb8e6a25b21a9"
+     "sha256": "a8f6f847a657ed1a1c40e6b662c0165f1efcd6fcd69bbcdf88ae4601deabf479"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe.part2",
      "size": 60000000,
-     "sha256": "9dbcadf2aa7629071c2a3ef0cb659566062850057dfd2eb214f16d8e11c54698"
+     "sha256": "d3317a18e11d0913e4cf5c27e4c1423c42433161ce22cae21d5bfdc4dcda768c"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe.part3",
-     "size": 2233169,
-     "sha256": "190997cb1551c74978c57ebaa97a3c165e0c7b3ca2f1eaded1a1a1a7d02f86d2"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe.part3",
+     "size": 2234027,
+     "sha256": "e9a9dad1e4769a8b11e5d231906561efa05419ad1d22cd8aca735f73beefcad5"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.262/KANNI-Plan-Setup-0.9.262.exe",
-     "size": 122233169,
-     "sha256": "d1ad0bc30d2913833f5200324a6fa04e7d51668d4d65cde66107f8f5ac7fdeab"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.263/KANNI-Plan-Setup-0.9.263.exe",
+     "size": 122234027,
+     "sha256": "1325b037b2c8c20ed965994bebc5d5c36bb5b3660977b7cd228bdc10c8258dab"
     }
    ]
   }
