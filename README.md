@@ -1,8 +1,8 @@
 # KANNI Plan Downloads / Update Mirror (GitHub)
 
-KANNI Plan desktop app installers (portable / setup) and the DLL cloud package, mirrored on GitHub for overseas download.
+KANNI Plan desktop app installer and the DLL cloud package, mirrored on GitHub for overseas download.
 
-- Releases: `v<version>` — `KANNI-Plan-Portable-<version>.exe`, `KANNI-Plan-Setup-<version>.exe`
+- Releases: `v<version>` — `KANNI-Plan-Setup-<version>.exe` (single installer; since 0.9.261 no separate portable build is distributed)
 - Release `dll-<dll-version>` — `KModHook-cloud.zip` (DLL cloud package)
 - `update/manifest.json` / `update/history.json` — latest release manifest (same schema as server)
 - `dll/dll.json` / `dll/dll_member.json` — DLL cloud package manifests (`package.mirrors`)
