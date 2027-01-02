@@ -1,50 +1,51 @@
 {
  "ok": true,
- "version": "0.9.268",
+ "version": "0.9.269",
  "channel": "stable",
- "date": "2027-01-03 02:55",
- "notes": "0.9.268：首页背景加载提速 —— 图库图片生成 480px JPEG 缩略图并入平台账本，站点管理背景/图库/舞台改走平台存储区域源并逐级回退；同步队列按类型加权；旧镜像数据源的 GitHub 源在国内展开加速模板；反作弊规则封面走 cover_urls 平台源；站点管理新增「平台存储」状态页。",
+ "date": "2027-01-03 03:50",
+ "notes": "0.9.269：PAK 大文件预签名直传（服务器签发 CNB 临时上传地址 → 主进程流式 PUT → 服务器确认校验），失败回退旧分片通道；大文件平台流式同步（>256MB 走 GitHub/CNB 流式上传）；删除 / 下架 / 违规屏蔽同步三平台物理清理（违规下架级联，下架类仅在有本地/513 备份时清理）；签名清单 gzip + 多 kind 过滤（约 4MB → 0.5MB）。",
  "changes": [
-  "首页背景加载提速：图库图片自动生成 480px JPEG 缩略图（/home-bg-thumb/，登记平台账本并同步三平台），站点管理列表 / 图库 / 预览舞台先加载缩略图、大图在缩略图垫底上淡入，视频仍为 metadata 预载",
-  "站点管理首页背景全部改走平台存储区域 URL（urls / thumbUrls 按 IP 最近平台排序），失败逐级回退到旧镜像与相对路由；服务端补齐部署 app_home.py（上传/改名/删除与账本同步、返回值带 urls/thumbUrls）",
-  "平台同步队列按类型加权：首页背景 / 公告图 / 头像等交互式小素材优先上传，新上传素材的跨平台副本更快补齐",
-  "旧镜像数据源 GitHub 加速：mirror.cjs 新增 routeCache/mirrorBases，百科 / 商店 / 反作弊清单 / Lua 规范 / 加速清单 / DLL 清单 / 更新清单与更新下载的 GitHub 源在国内区域展开服务器下发的加速模板（失败回退直连），更新下载镜像优先级改用统一 mirrorOrder",
-  "反作弊规则封面接入平台存储：规则列表 / 详情 / 待审队列返回 cover_urls（最近平台源），前端封面优先走平台 URL 并逐级回退",
-  "站点管理新增「平台存储」状态页（特级管理）：对象 / 位置 / 同步队列 / 按类型统计 / 最近失败明细 / worker 与 302 配置（GET /api/admin/storage/status）"
+  "大文件预签名直传：商店 PAK 上传优先「服务器签发 CNB 临时上传地址 → Electron 主进程流式 PUT 本地文件 → 服务器确认并校验大小 / SHA-256 后入账」，不再经服务器分片中转；失败自动回退旧 8MB 分片通道；直传的 PAK 字节只在平台（tier=platform），/dl/paks/<sha> 无本地 / 513 副本时直接 302 到平台副本",
+  "大文件平台流式同步：超过 256MB 内存中转上限的对象改用流式上传（GitHub / CNB），不再一律跳过；字节源支持本地存档 / 513 边缘流 / 已有平台位置（自动跟随重定向）",
+  "平台侧物理清理 + 违规下架级联：删除、下架、违规屏蔽（永久下载封禁）、公开改非公开时，后台 delete 同步任务从 Gitee / GitHub / CNB 删除对应 release 附件并移除 location；下架类可逆操作只对有本地 / 513 备份的对象清理（无备份的平台独有 PAK 仅隐藏，可恢复公开），违规屏蔽与硬删除总是清理；重新公开时未执行的删除任务自动取消并按需重新上传",
+  "签名清单瘦身：/api/app/storage/manifest 支持 kind=a,b 多选与 gzip 压缩（约 4MB → 0.5MB，进程内按序号缓存），客户端带 gzip 解压；PAK / Lua 下载按路径只拉对应 kind 分组（store-pak 约 1KB）",
+  "首页素材库删除同步清理：删除素材时若对象已无其它路由引用，则物理清理三平台副本",
+  "站点管理「平台存储」页签新增「已清理」统计",
+  "文档同步：网络加速实施方案补充与平台化存储的合流状态（第 7 节）；Gitee / GitHub 下载镜像仓 README 更新为仅安装版分片的实际形态"
  ],
- "file": "KANNI-Plan-Setup-0.9.268.exe",
- "sha256": "6872a3354bad82037da164aae0d974bd462d7dd6021aa8c32e2dc4800de86ec9",
- "size": 122246647,
- "published_at": 1798916157,
- "setup_file": "KANNI-Plan-Setup-0.9.268.exe",
- "setup_sha256": "6872a3354bad82037da164aae0d974bd462d7dd6021aa8c32e2dc4800de86ec9",
- "setup_size": 122246647,
+ "file": "KANNI-Plan-Setup-0.9.269.exe",
+ "sha256": "4067d6f29d332be36fdfb7cbc81dec229bf7d8da87cd5ad6c4ff356d9a92fa25",
+ "size": 122248368,
+ "published_at": 1798919420,
+ "setup_file": "KANNI-Plan-Setup-0.9.269.exe",
+ "setup_sha256": "4067d6f29d332be36fdfb7cbc81dec229bf7d8da87cd5ad6c4ff356d9a92fa25",
+ "setup_size": 122248368,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.269/KANNI-Plan-Setup-0.9.269.exe.part1",
      "size": 60000000,
-     "sha256": "3a05149de511b1c81e4ee53ef43ba112baa2fb2a68653c2acf7be250af7cfe56"
+     "sha256": "843982a17f05f41bfd76be6f03ac0bfaa06f4311a0de8e33ff241500a3fe8269"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.269/KANNI-Plan-Setup-0.9.269.exe.part2",
      "size": 60000000,
-     "sha256": "f9a0b14b16cf9a5d6968c214740bf20e0c7943eaa7f204b9df513244a80298e2"
+     "sha256": "b4017734b9dc798ce15056848a9ad33664edfbf2b5159728e381f5c19fcea392"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe.part3",
-     "size": 2246647,
-     "sha256": "b2558327ab28cb4f6ebf1a581f1433f074588ec5ee359e1f600c03049b6b4095"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.269/KANNI-Plan-Setup-0.9.269.exe.part3",
+     "size": 2248368,
+     "sha256": "768df46a8cb2b496678e1b7d58e79285fb6bfff880ab6fb71ff1d6270521842f"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.268/KANNI-Plan-Setup-0.9.268.exe",
-     "size": 122246647,
-     "sha256": "6872a3354bad82037da164aae0d974bd462d7dd6021aa8c32e2dc4800de86ec9"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.269/KANNI-Plan-Setup-0.9.269.exe",
+     "size": 122248368,
+     "sha256": "4067d6f29d332be36fdfb7cbc81dec229bf7d8da87cd5ad6c4ff356d9a92fa25"
     }
    ]
   }
