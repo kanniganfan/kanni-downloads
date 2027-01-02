@@ -1,49 +1,48 @@
 {
  "ok": true,
- "version": "0.9.266",
+ "version": "0.9.267",
  "channel": "stable",
- "date": "2027-01-02 23:02",
- "notes": "0.9.266：平台化存储 P0 —— 管理员首页背景/素材库/百科图片/头像/公告图上传自动入新平台并按 IP 区域优先加载最近平台（Gitee→CNB→GitHub+镜像，海外 GitHub 优先），静态素材 302 默认开；旧镜像数据源（百科/商店/反作弊/Lua 规范/更新清单/DLL 清单）接入区域路由与 CNB 数据镜像。",
+ "date": "2027-01-03 01:14",
+ "notes": "0.9.267：平台化存储 —— 公开可见的商店 PAK / 官方 Lua / Lua 规范文档登记三平台账本并后台同步（Gitee/CNB/GitHub），签名清单只含公开可见条目（下架/屏蔽即时移出、重新公开自动恢复）；服务端同步提速（IPv4 直连 + keep-alive 复用 + 6 路并发）；客户端 DLL 云包、更新包与 Lua 优先走最近平台源。",
  "changes": [
-  "平台化存储 P0：管理员/超管首页背景与素材库、百科图片、自定义头像、公告图上传后自动登记新平台账本（归属 + SHA-256）并上传到最近平台，后台补齐其余平台",
-  "首页背景/音乐/素材库加载 URL 改为按请求 IP 区域优先新乱码平台仓（国内 Gitee → CNB → GitHub 加速镜像 → GitHub 直连；海外 GitHub → Gitee → CNB），旧镜像仓与服务器仅作兜底",
-  "静态素材路由（/home-bg、/announce-img、/wiki-images、/wiki-audio、/avatar）默认对已登记素材 302 到最近平台，未迁移素材自动回落本地",
-  "旧镜像数据源接入区域路由：新增 CNB 数据镜像乱码仓；客户端启动时按 IP 从 /api/app/storage/routes 取回区域顺序缓存，百科/商店/反作弊清单/Lua 规范/更新清单/DLL 清单/加速清单的镜像顺序统一随区域变化",
-  "更新清单镜像目标不再写死 Gitee/GitHub，按区域顺序（含 CNB）"
+  "平台化存储：公开可见的商店 PAK、官方 Lua 与 Lua 规范文档登记三平台账本并后台同步（Gitee / CNB / GitHub），签名清单只含公开可见条目，下架/屏蔽即时移出、重新公开自动恢复",
+  "服务端同步提速与可靠性：IPv4 直连短超时重连 + keep-alive 复用 + 6 路并发，GitHub 已存在视为成功、Gitee 附件名去重、孤儿任务自动回收",
+  "客户端：DLL 云包与更新包命中整包 SHA-256 时优先走最近平台源；Lua 数据镜像失败后回退平台 store-lua 源并校验 sha256",
+  "/dl/plugins、/dl/docs、/dl/paks 权限校验通过后可按配置 302 到最近平台（开关默认关）；新增 storage_migrate_db.py --scan/--status"
  ],
- "file": "KANNI-Plan-Setup-0.9.266.exe",
- "sha256": "7dd58497618b945cbf3e4a443a6bca746c41d15cd870b72ba7ec2c0f27aeb3e2",
- "size": 122240312,
- "published_at": 1798902164,
- "setup_file": "KANNI-Plan-Setup-0.9.266.exe",
- "setup_sha256": "7dd58497618b945cbf3e4a443a6bca746c41d15cd870b72ba7ec2c0f27aeb3e2",
- "setup_size": 122240312,
+ "file": "KANNI-Plan-Setup-0.9.267.exe",
+ "sha256": "b7fa080b660da6e8d199c3598691beb44d9a9f038c55859982804f6ce90ad318",
+ "size": 122241460,
+ "published_at": 1798910043,
+ "setup_file": "KANNI-Plan-Setup-0.9.267.exe",
+ "setup_sha256": "b7fa080b660da6e8d199c3598691beb44d9a9f038c55859982804f6ce90ad318",
+ "setup_size": 122241460,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe.part1",
      "size": 60000000,
-     "sha256": "d972432686f26d0141e7d9dc57bc66507bc79e8a62f954308540316a08133aaa"
+     "sha256": "ecde05b857faaa3497628fe4838cda4831a43933ae89d1f46226fefc38f7fe25"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe.part2",
      "size": 60000000,
-     "sha256": "27581865d06d178118c298d6c73233d0ac8089b67dc8ca3b9cc5cfa62f8a8e54"
+     "sha256": "2e6699aa07342f3fac387cc3744c3a286533a6154018dff71d2996d5656cb0ed"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe.part3",
-     "size": 2240312,
-     "sha256": "11ec78b9c043df374dde0b29436bff7f5f185ba54279b89af010c9618ea0e133"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe.part3",
+     "size": 2241460,
+     "sha256": "e59a2c749a9c557e1d52c295ec7736542bb29c7f80b7d59608c853fbd895ccb1"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe",
-     "size": 122240312,
-     "sha256": "7dd58497618b945cbf3e4a443a6bca746c41d15cd870b72ba7ec2c0f27aeb3e2"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.267/KANNI-Plan-Setup-0.9.267.exe",
+     "size": 122241460,
+     "sha256": "b7fa080b660da6e8d199c3598691beb44d9a9f038c55859982804f6ce90ad318"
     }
    ]
   }

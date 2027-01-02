@@ -1,7 +1,17 @@
 {
- "updated_at": 1798902164,
- "latest": "0.9.266",
+ "updated_at": 1798910043,
+ "latest": "0.9.267",
  "list": [
+  {
+   "version": "0.9.267",
+   "date": "2027-01-03 01:14",
+   "changes": [
+    "平台化存储：公开可见的商店 PAK、官方 Lua 与 Lua 规范文档登记三平台账本并后台同步（Gitee / CNB / GitHub），签名清单只含公开可见条目，下架/屏蔽即时移出、重新公开自动恢复",
+    "服务端同步提速与可靠性：IPv4 直连短超时重连 + keep-alive 复用 + 6 路并发，GitHub 已存在视为成功、Gitee 附件名去重、孤儿任务自动回收",
+    "客户端：DLL 云包与更新包命中整包 SHA-256 时优先走最近平台源；Lua 数据镜像失败后回退平台 store-lua 源并校验 sha256",
+    "/dl/plugins、/dl/docs、/dl/paks 权限校验通过后可按配置 302 到最近平台（开关默认关）；新增 storage_migrate_db.py --scan/--status"
+   ]
+  },
   {
    "version": "0.9.266",
    "date": "2027-01-02 23:02",
