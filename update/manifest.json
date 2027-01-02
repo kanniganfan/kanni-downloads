@@ -1,51 +1,49 @@
 {
  "ok": true,
- "version": "0.9.264",
+ "version": "0.9.266",
  "channel": "stable",
- "date": "2027-01-02 20:23",
- "notes": "0.9.264：网络提速 —— API 请求（含查询型 POST）复用 keep-alive 连接，直连源站单次握手指纹校验、启动预热连接池、旧连接同路线自动重试；启动热数据预加载后台化（启动画面最多 2.5 秒）；离开首页停止轮询；百科/商店/图鉴/Lua 规范镜像对冲、DLL 清单与更新检查对冲、下载探测并行；站点管理设置别名后显示为「别名（原名淡色）」。",
+ "date": "2027-01-02 23:02",
+ "notes": "0.9.266：平台化存储 P0 —— 管理员首页背景/素材库/百科图片/头像/公告图上传自动入新平台并按 IP 区域优先加载最近平台（Gitee→CNB→GitHub+镜像，海外 GitHub 优先），静态素材 302 默认开；旧镜像数据源（百科/商店/反作弊/Lua 规范/更新清单/DLL 清单）接入区域路由与 CNB 数据镜像。",
  "changes": [
-  "网络提速：API 请求（含大量查询型 POST）复用 keep-alive 连接，TCP + TLS 握手从每请求一次降为每连接一次；直连源站改为单次握手「固定指纹 + SAN」校验，启动预热 4 条直连连接，旧连接被服务端关闭时同路线自动换新连接重试（仅 GET/HEAD）；写请求仍只在第一条路线、失败绝不自动重发",
-  "启动提速：热数据预加载改为后台进行，启动画面不再等 9 个网络请求（最多 2.5 秒，只等本地界面分包）；通知 / 公告启动重复请求去重",
-  "首页轮询：离开首页后停止轮询；背景轮询 5 秒 → 30 秒（保留事件 / 聚焦 / 可见性即时刷新）；设备状态刷新防重入",
-  "百科 / 商店 / 图鉴 / Lua 规范镜像改为「镜像对冲」：前一个 1.2 秒未回即并发下一个，任一成功即返回，最长 6 秒后回退服务器 API；百科武器分片最多 4 路并发；商店页镜像与服务器目录并行请求",
-  "P2P 信令直连源站改用指纹校验；DLL 清单直连与站点并行、全部失败才回退镜像；更新检查多源对冲；多源下载 HEAD 探测并行",
-  "站点管理：设置别名后显示为「别名（原名）」——别名正常加粗，括号内原名为淡色（用户列表与管理弹窗一致）；未设置别名时只显示原名",
-  "服务端：修复内置账号首次写入资料时漏写别名的问题"
+  "平台化存储 P0：管理员/超管首页背景与素材库、百科图片、自定义头像、公告图上传后自动登记新平台账本（归属 + SHA-256）并上传到最近平台，后台补齐其余平台",
+  "首页背景/音乐/素材库加载 URL 改为按请求 IP 区域优先新乱码平台仓（国内 Gitee → CNB → GitHub 加速镜像 → GitHub 直连；海外 GitHub → Gitee → CNB），旧镜像仓与服务器仅作兜底",
+  "静态素材路由（/home-bg、/announce-img、/wiki-images、/wiki-audio、/avatar）默认对已登记素材 302 到最近平台，未迁移素材自动回落本地",
+  "旧镜像数据源接入区域路由：新增 CNB 数据镜像乱码仓；客户端启动时按 IP 从 /api/app/storage/routes 取回区域顺序缓存，百科/商店/反作弊清单/Lua 规范/更新清单/DLL 清单/加速清单的镜像顺序统一随区域变化",
+  "更新清单镜像目标不再写死 Gitee/GitHub，按区域顺序（含 CNB）"
  ],
- "file": "KANNI-Plan-Setup-0.9.264.exe",
- "sha256": "e0c170f696e827139c043d42d0d59c94dfe20d8884d1ca57f734d350b9d347b9",
- "size": 122237332,
- "published_at": 1798892605,
- "setup_file": "KANNI-Plan-Setup-0.9.264.exe",
- "setup_sha256": "e0c170f696e827139c043d42d0d59c94dfe20d8884d1ca57f734d350b9d347b9",
- "setup_size": 122237332,
+ "file": "KANNI-Plan-Setup-0.9.266.exe",
+ "sha256": "7dd58497618b945cbf3e4a443a6bca746c41d15cd870b72ba7ec2c0f27aeb3e2",
+ "size": 122240312,
+ "published_at": 1798902164,
+ "setup_file": "KANNI-Plan-Setup-0.9.266.exe",
+ "setup_sha256": "7dd58497618b945cbf3e4a443a6bca746c41d15cd870b72ba7ec2c0f27aeb3e2",
+ "setup_size": 122240312,
  "mirrors": {
   "gitee": {
    "setup": [
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe.part1",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe.part1",
      "size": 60000000,
-     "sha256": "d954ba9708ed418490d6143f44ff841d04786c75eaa362a235e2c9f201cec698"
+     "sha256": "d972432686f26d0141e7d9dc57bc66507bc79e8a62f954308540316a08133aaa"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe.part2",
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe.part2",
      "size": 60000000,
-     "sha256": "029a9af2effabe04449a0f8786c91c3dd95534c3e076321d6e18e1ce5fdf14fb"
+     "sha256": "27581865d06d178118c298d6c73233d0ac8089b67dc8ca3b9cc5cfa62f8a8e54"
     },
     {
-     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe.part3",
-     "size": 2237332,
-     "sha256": "f22ec7c29101fba07f10ea08f3412cd10b3f1f67aa47660b3557ca11b9f84aee"
+     "url": "https://gitee.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe.part3",
+     "size": 2240312,
+     "sha256": "11ec78b9c043df374dde0b29436bff7f5f185ba54279b89af010c9618ea0e133"
     }
    ]
   },
   "github": {
    "setup": [
     {
-     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.264/KANNI-Plan-Setup-0.9.264.exe",
-     "size": 122237332,
-     "sha256": "e0c170f696e827139c043d42d0d59c94dfe20d8884d1ca57f734d350b9d347b9"
+     "url": "https://github.com/kanniganfan/kanni-downloads/releases/download/v0.9.266/KANNI-Plan-Setup-0.9.266.exe",
+     "size": 122240312,
+     "sha256": "7dd58497618b945cbf3e4a443a6bca746c41d15cd870b72ba7ec2c0f27aeb3e2"
     }
    ]
   }
